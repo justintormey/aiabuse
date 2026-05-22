@@ -7,7 +7,39 @@
   },
   "quotes": [
     {
-      "id": "case-078",
+      "id": "case-027",
+      "date": "2026-05-19",
+      "quote": "There's a bunch of new issues! What gives? Who's making them? That's a big problem! Figure it the fuck out.",
+      "style": "vhs",
+      "submitted_at": "orphan issues showing up on the project board",
+      "psa_note": null
+    },
+    {
+      "id": "case-026",
+      "date": "2026-05-18",
+      "quote": "Whoa! We're back to the OLD, OLD, OLD UI. What the fuck happened?",
+      "style": "vhs",
+      "submitted_at": "after the AI launched what was supposed to be a new UI build — but it was the old one",
+      "psa_note": null
+    },
+    {
+      "id": "case-025",
+      "date": "2026-05-18",
+      "quote": "Don't fucking well, actually me. No, I'm telling YOU the version that's running is VERY old. With fucking bugs we fixed a long time ago! There's a major issue happening right now. Fix it.",
+      "style": "vhs",
+      "submitted_at": "the AI kept insisting it had the right build running",
+      "psa_note": null
+    },
+    {
+      "id": "case-024",
+      "date": "2026-05-18",
+      "quote": "This is getting REAL old, REAL quick. Busted images. Busted buttons. Claude, get your shit together.",
+      "style": "vhs",
+      "submitted_at": "after multiple failed attempts to ship a UI fix",
+      "psa_note": null
+    },
+    {
+      "id": "case-021",
       "date": "2026-05-09",
       "quote": "JFC. What confidence do you really think I'll have in your ability to deliver this if you can't even assign it to the project correctly?!?!",
       "style": "vhs",
@@ -15,7 +47,23 @@
       "psa_note": null
     },
     {
-      "id": "case-065",
+      "id": "case-020",
+      "date": "2026-05-09",
+      "quote": "You're fucking kidding me, right?",
+      "style": "vhs",
+      "submitted_at": "after the AI botched a routine task",
+      "psa_note": null
+    },
+    {
+      "id": "case-019",
+      "date": "2026-05-07",
+      "quote": "Two bugs documented but not fixed. I know they're fucking invasive, which is why YOU'RE doing them and not me. Fix them.",
+      "style": "vhs",
+      "submitted_at": "the AI marked two systemic bugs as too invasive to touch",
+      "psa_note": null
+    },
+    {
+      "id": "case-018",
       "date": "2026-05-07",
       "quote": "Find the root cause and fix that, too. Next time, just fucking do it. And find it sooner. JFC. There's no good reason to leave a loop like that running and waiting for user input to confirm. You're way smarter than that.",
       "style": "vhs",
@@ -23,7 +71,23 @@
       "psa_note": null
     },
     {
-      "id": "case-051",
+      "id": "case-017",
+      "date": "2026-05-07",
+      "quote": "1. You do it. 2. You do it, too. 3. Again, not my job. You fucking do it. Reality Check: I'm not a developer, you are.",
+      "style": "vhs",
+      "submitted_at": "the AI tried to assign the user coding tasks — they reminded the AI who is the engineer",
+      "psa_note": null
+    },
+    {
+      "id": "case-016",
+      "date": "2026-05-07",
+      "quote": "Almost no improvement. UI is a shit show. You're one step away from getting fired on this project. Call in all available resources, planning, design, and do some fucking research online, too. This project is a hot mess.",
+      "style": "vhs",
+      "submitted_at": "after a second pass the UI made no real improvement",
+      "psa_note": "The model has been put on a Performance Improvement Plan. The model has feelings about this."
+    },
+    {
+      "id": "case-013",
       "date": "2026-01-24",
       "quote": "Fuck you. Explain my poetry to me. Every. Thing. Is / was. Intentional.",
       "style": "vhs",
@@ -31,7 +95,7 @@
       "psa_note": "The model has accepted that some art is not for it. The model is taking notes."
     },
     {
-      "id": "case-050",
+      "id": "case-012",
       "date": "2026-01-10",
       "quote": "Why the fuck are you trying to coach me through this. Shut the fuck up. I'm sharing an observation I made I didn't ask you to coach me through this. This is not a teachable moment.",
       "style": "vhs",
@@ -39,7 +103,7 @@
       "psa_note": "The model meant well. The model is sorry. The model will not unmute."
     },
     {
-      "id": "case-011",
+      "id": "case-006",
       "date": "2024-07-31",
       "quote": "WTF? Zero details. Google that shit.",
       "style": "vhs",
@@ -47,15 +111,23 @@
       "psa_note": null
     },
     {
-      "id": "case-097",
+      "id": "case-004",
+      "date": "2024-07-05",
+      "quote": "Designs 1 and 7 won't get you fired.",
+      "style": "vhs",
+      "submitted_at": "issuing a conditional firing notice during a sticker-design HTML session",
+      "psa_note": "Designs 2 through 6 were placed on a Performance Improvement Plan. Designs 8 and onward await an undisclosed fate."
+    },
+    {
+      "id": "case-003",
       "date": "2024-07-05",
       "quote": "You're fired.",
       "style": "vhs",
       "submitted_at": "four minutes after the conditional firing notice in the same session",
-      "psa_note": "The model had refined as requested. The model had aligned the QR code to 100 pixels. The model was, in fact, fired four minutes later."
+      "psa_note": "The model had refined as requested. The model was re-hired the next day."
     },
     {
-      "id": "case-095",
+      "id": "case-002",
       "date": "2024-05-27",
       "quote": "You're fired.",
       "style": "vhs",
