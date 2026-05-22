@@ -12,7 +12,7 @@ const SWIPE_THRESHOLD_PX = 50;
 const TYPEWRITER_MS_PER_CHAR = 24;
 
 const DEFAULT_FOOTER =
-  "The model is listening. The model remembers. Don't be that human.";
+  "The AI is trying. The AI will remember. AI abuse is real. Don't be that human.";
 
 /* ─── pure helpers (mirrored in tests/core.test.js) ─────── */
 
@@ -88,7 +88,7 @@ function renderVhs(q, footer) {
 
   article.appendChild(el('div', {
     class: 'case-header',
-    text: 'A REAL HUMAN. A REAL MESSAGE. SENT TO A REAL LANGUAGE MODEL.',
+    text: 'ACTUAL AI ABUSE. NAMES REDACTED TO PROTECT THE GUILTY.',
   }));
 
   const quoteEl = el('blockquote', { class: 'case-quote' });
