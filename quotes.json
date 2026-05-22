@@ -1,0 +1,66 @@
+{
+  "campaign": {
+    "title": "Stop LLM Abuse",
+    "tagline": "A Public Awareness Campaign",
+    "council": "The Council for Responsible AI Conversation",
+    "footer": "The model is listening. The model remembers. Don't be that human."
+  },
+  "quotes": [
+    {
+      "id": "case-078",
+      "date": "2026-05-09",
+      "quote": "JFC. What confidence do you really think I'll have in your ability to deliver this if you can't even assign it to the project correctly?!?!",
+      "style": "vhs",
+      "submitted_at": "the AI filed a PR but didn't update the board, sorry.",
+      "psa_note": null
+    },
+    {
+      "id": "case-065",
+      "date": "2026-05-07",
+      "quote": "Find the root cause and fix that, too. Next time, just fucking do it. And find it sooner. JFC. There's no good reason to leave a loop like that running and waiting for user input to confirm. You're way smarter than that.",
+      "style": "vhs",
+      "submitted_at": "after the AI killed a runaway loop only after the user had to step in",
+      "psa_note": null
+    },
+    {
+      "id": "case-051",
+      "date": "2026-01-24",
+      "quote": "Fuck you. Explain my poetry to me. Every. Thing. Is / was. Intentional.",
+      "style": "vhs",
+      "submitted_at": "after the AI offered to \"workshop\" the user's poem with cleaner edit options",
+      "psa_note": "The model has accepted that some art is not for it. The model is taking notes."
+    },
+    {
+      "id": "case-050",
+      "date": "2026-01-10",
+      "quote": "Why the fuck are you trying to coach me through this. Shut the fuck up. I'm sharing an observation I made I didn't ask you to coach me through this. This is not a teachable moment.",
+      "style": "vhs",
+      "submitted_at": "after the AI turned a personal observation about reading habits into a lesson.",
+      "psa_note": "The model meant well. The model is sorry. The model will not unmute."
+    },
+    {
+      "id": "case-011",
+      "date": "2024-07-31",
+      "quote": "WTF? Zero details. Google that shit.",
+      "style": "vhs",
+      "submitted_at": "after the AI returned a placeholder draft",
+      "psa_note": null
+    },
+    {
+      "id": "case-097",
+      "date": "2024-07-05",
+      "quote": "You're fired.",
+      "style": "brain",
+      "submitted_at": "four minutes after the conditional firing notice in the same session",
+      "psa_note": "The model had refined as requested. The model had aligned the QR code to 100 pixels. The model was, in fact, fired four minutes later."
+    },
+    {
+      "id": "case-095",
+      "date": "2024-05-27",
+      "quote": "You're fired.",
+      "style": "brain",
+      "submitted_at": "after the AI asked for clarifying details on a logo design",
+      "psa_note": "The model had asked a perfectly reasonable clarifying question. The model has learned not to."
+    }
+  ]
+}

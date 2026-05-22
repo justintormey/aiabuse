@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Stop LLM Abuse — Tests</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      background: #0a0a0a;
+      color: #e8e8e8;
+      padding: 2rem;
+      margin: 0;
+      line-height: 1.5;
+    }
+    h1 { color: #ff3344; margin-bottom: 0.25rem; letter-spacing: 0.05em; }
+    .summary { margin: 1rem 0 1.5rem; font-size: 1.05rem; }
+    .pass-count { color: #4caf50; }
+    .fail-count { color: #ff3344; }
+    .dot { color: #555; margin: 0 0.4rem; }
+    .result { padding: 0.45rem 0; border-bottom: 1px solid #1c1c1c; font-size: 0.9rem; }
+    .result.pass::before { content: "\2713 "; color: #4caf50; }
+    .result.fail::before { content: "\2717 "; color: #ff3344; }
+    .result.fail .error { color: #ff8c00; font-size: 0.8rem; margin-left: 1.4rem; display: block; }
+    .all-pass { color: #4caf50; font-weight: bold; font-size: 1.15rem; margin-top: 1.5rem; }
+    .some-fail { color: #ff3344; font-weight: bold; font-size: 1.15rem; margin-top: 1.5rem; }
+  </style>
+</head>
+<body>
+  <h1>STOP LLM ABUSE &mdash; TEST SUITE</h1>
+  <div id="output">Loading tests&hellip;</div>
+
+  <script src="core.test.js"></script>
+  <script>
+    (function () {
+      const results = window.testResults || [];
+      const passed = results.filter(r => r.pass).length;
+      const failed = results.filter(r => !r.pass).length;
+      const total = results.length;
+
+      const container = document.getElementById('output');
+      container.replaceChildren();
+
+      function el(tag, cls, text) {
+        const n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text != null) n.textContent = text;
+        return n;
+      }
+
+      const summary = el('div', 'summary');
+      summary.appendChild(el('span', 'pass-count', passed + ' passed'));
+      summary.appendChild(el('span', 'dot', ' · '));
+      summary.appendChild(el('span', 'fail-count', failed + ' failed'));
+      summary.appendChild(el('span', 'dot', ' · '));
+      summary.appendChild(document.createTextNode(total + ' total'));
+      container.appendChild(summary);
+
+      for (const r of results) {
+        const div = el('div', 'result ' + (r.pass ? 'pass' : 'fail'), r.description);
+        if (!r.pass) div.appendChild(el('span', 'error', r.error));
+        container.appendChild(div);
+      }
+
+      const verdict = el('div',
+        failed === 0 ? 'all-pass' : 'some-fail',
+        failed === 0
+          ? 'Case closed. All ' + total + ' checks passed.'
+          : failed + ' failing — the campaign is at risk.'
+      );
+      container.appendChild(verdict);
+    })();
+  </script>
+</body>
+</html>

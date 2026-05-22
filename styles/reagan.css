@@ -1,0 +1,163 @@
+/* reagan.css — A Message From The Council. */
+
+body.style-reagan {
+  background: #f5efe2;
+  color: #1a1a1a;
+  --invert: #f5efe2;
+}
+
+body.style-reagan #stage {
+  background:
+    radial-gradient(ellipse at center, #faf5ea 0%, #ede4cf 100%);
+}
+
+/* paper texture via subtle noise */
+body.style-reagan #stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-radial-gradient(circle at 17% 23%, rgba(0,0,0,0.025) 0 1px, transparent 1px 4px),
+    repeating-radial-gradient(circle at 63% 77%, rgba(0,0,0,0.02) 0 1px, transparent 1px 5px);
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+/* patriotic border — sized to clear the bottom chrome bar */
+body.style-reagan #stage::after {
+  content: "";
+  position: absolute;
+  top: clamp(1rem, 2.5vw, 2.5rem);
+  left: clamp(1rem, 2.5vw, 2.5rem);
+  right: clamp(1rem, 2.5vw, 2.5rem);
+  bottom: 5.5rem;
+  border: 3px double #b91d2d;
+  outline: 1px solid #1a3a8a;
+  outline-offset: -8px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* keep the case content positioned inside the border */
+body.style-reagan .case {
+  padding-bottom: 6.5rem;
+}
+
+body.style-reagan .case {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: #1a1a1a;
+}
+
+body.style-reagan .case-header {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: clamp(0.85rem, 1.3vw, 1.05rem);
+  color: #1a3a8a;
+  margin-bottom: 0.4rem;
+}
+
+body.style-reagan .reagan-stars {
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+  color: #b91d2d;
+  letter-spacing: 0.3em;
+}
+
+body.style-reagan .reagan-rule {
+  width: min(40ch, 70vw);
+  height: 0;
+  border-top: 1px solid #1a3a8a;
+  border-bottom: 1px solid #1a3a8a;
+  padding-top: 2px;
+  margin: 1.5rem 0;
+}
+
+body.style-reagan .case-quote {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.35;
+  color: #1a1a1a;
+  position: relative;
+  padding: 0 clamp(1rem, 4vw, 3rem);
+}
+
+body.style-reagan .case-quote::before {
+  content: "\201C";
+  position: absolute;
+  left: 0;
+  top: -0.5rem;
+  font-size: 3em;
+  line-height: 1;
+  font-family: Georgia, serif;
+  color: #b91d2d;
+  opacity: 0.6;
+}
+
+body.style-reagan .case-quote::after {
+  content: "\201D";
+  position: absolute;
+  right: 0;
+  bottom: -1.5rem;
+  font-size: 3em;
+  line-height: 1;
+  font-family: Georgia, serif;
+  color: #b91d2d;
+  opacity: 0.6;
+}
+
+body.style-reagan .reagan-tagline {
+  margin-top: 2.5rem;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: clamp(1.1rem, 2vw, 1.6rem);
+  color: #b91d2d;
+}
+
+body.style-reagan .case-context {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: clamp(0.9rem, 1.2vw, 1.05rem);
+  color: #444;
+}
+
+body.style-reagan .reagan-preface {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: clamp(0.75rem, 1.1vw, 0.95rem);
+  color: #1a3a8a;
+  margin: 0 0 1.25rem;
+  max-width: 50ch;
+}
+
+body.style-reagan .case-annotation {
+  font-family: Georgia, serif;
+  font-style: italic;
+  color: #1a1a1a;
+  max-width: 50ch;
+  border-top: 1px solid #b91d2d;
+  padding-top: 1rem;
+  margin-top: 2rem;
+}
+
+body.style-reagan .case-footer-text {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 800;
+  color: #b91d2d;
+  letter-spacing: 0.12em;
+}
+
+body.style-reagan .chrome { color: #1a3a8a; }
+body.style-reagan .chrome button { border-color: #1a3a8a; }
+body.style-reagan .chrome button:hover,
+body.style-reagan .chrome button:focus-visible { background: #1a3a8a; }
+body.style-reagan .chrome button:hover span,
+body.style-reagan .chrome button:focus-visible span { color: #f5efe2; }
