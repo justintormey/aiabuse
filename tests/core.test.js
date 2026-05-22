@@ -65,8 +65,13 @@ function clampIndex(i, len) {
   return ((i % len) + len) % len;
 }
 
-function formatCounter(index, total) {
-  return `CASE ${index + 1} OF ${total}`;
+function caseNumber(id) {
+  const m = (id || '').match(/^case-0*(\d+)$/);
+  return m ? parseInt(m[1], 10) : 0;
+}
+
+function formatCounter(caseId, total) {
+  return `CASE ${caseNumber(caseId)} OF ${total}`;
 }
 
 // ---------------------------------------------------------------------------
@@ -178,9 +183,18 @@ test('clampIndex passes through in-range index', () => {
 // Tests — formatCounter
 // ---------------------------------------------------------------------------
 
-test('formatCounter is 1-indexed', () => {
-  assertEqual(formatCounter(0, 14), 'CASE 1 OF 14');
-  assertEqual(formatCounter(13, 14), 'CASE 14 OF 14');
+test('caseNumber parses the integer from a case ID', () => {
+  assertEqual(caseNumber('case-001'), 1);
+  assertEqual(caseNumber('case-014'), 14);
+  assertEqual(caseNumber('case-099'), 99);
+  assertEqual(caseNumber(''), 0);
+  assertEqual(caseNumber('not-a-case'), 0);
+});
+
+test('formatCounter renders "CASE N OF M" from the case ID', () => {
+  assertEqual(formatCounter('case-001', 28), 'CASE 1 OF 28');
+  assertEqual(formatCounter('case-028', 28), 'CASE 28 OF 28');
+  assertEqual(formatCounter('case-014', 28), 'CASE 14 OF 28');
 });
 
 // ---------------------------------------------------------------------------

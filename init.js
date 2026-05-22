@@ -41,8 +41,13 @@ function clampIndex(i, len) {
   return ((i % len) + len) % len;
 }
 
-function formatCounter(index, total) {
-  return `CASE ${index + 1} OF ${total}`;
+function caseNumber(id) {
+  const m = (id || '').match(/^case-0*(\d+)$/);
+  return m ? parseInt(m[1], 10) : 0;
+}
+
+function formatCounter(caseId, total) {
+  return `CASE ${caseNumber(caseId)} OF ${total}`;
 }
 
 /* ─── data load ──────────────────────────────────────────── */
@@ -190,7 +195,7 @@ function show(index, { updateHash = true } = {}) {
   }
 
   document.getElementById('counter').textContent =
-    formatCounter(idx, state.quotes.length);
+    formatCounter(q.id, state.quotes.length);
 
   if (updateHash) {
     const newHash = `#${q.id}`;
@@ -296,7 +301,8 @@ async function boot() {
 
 if (typeof window !== 'undefined') {
   window.__llmAbuse = {
-    validateQuote, parseHashId, findCaseIndex, clampIndex, formatCounter,
+    validateQuote, parseHashId, findCaseIndex, clampIndex,
+    caseNumber, formatCounter,
     VALID_STYLES,
   };
 }
