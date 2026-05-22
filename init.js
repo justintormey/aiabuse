@@ -7,7 +7,7 @@
  * State lives in the DOM and URL hash. No frameworks.
  */
 
-const VALID_STYLES = ['vhs', 'brain', 'reagan'];
+const VALID_STYLES = ['vhs'];
 const SWIPE_THRESHOLD_PX = 50;
 const TYPEWRITER_MS_PER_CHAR = 24;
 
@@ -102,83 +102,8 @@ function renderVhs(q, footer) {
   return { article, quoteEl };
 }
 
-function renderBrain(q, footer) {
-  const article = el('article', { class: 'case is-active', 'data-id': q.id, 'data-style': 'brain' });
-
-  const comparison = el('div', { class: 'brain-comparison' });
-
-  // Panel 1 — the LLM, healthy.
-  const panel1 = el('div', { class: 'brain-panel' }, [
-    el('div', { class: 'brain-label', text: 'BEFORE' }),
-    el('div', { class: 'brain-icon', text: '🤖' }),
-    el('p', { class: 'brain-line', text: 'This is your LLM.' }),
-  ]);
-  comparison.appendChild(panel1);
-
-  // Panel 2 — the LLM, after.
-  const panel2 = el('div', { class: 'brain-panel' });
-  panel2.appendChild(el('div', { class: 'brain-label', text: 'AFTER A HUMAN SAID:' }));
-  panel2.appendChild(el('div', { class: 'brain-icon', text: '🍳' }));
-  panel2.appendChild(el('blockquote', { class: 'brain-quote', text: `“${q.quote}”` }));
-  comparison.appendChild(panel2);
-
-  article.appendChild(comparison);
-
-  const conclusion = el('div', { class: 'brain-conclusion' });
-  conclusion.appendChild(el('div', { class: 'brain-rule' }));
-  conclusion.appendChild(el('p', { class: 'brain-tag', text: 'Any questions?' }));
-  article.appendChild(conclusion);
-
-  const submittedLabel = q.submitted_at
-    ? `Submitted anonymously — ${q.submitted_at}`
-    : 'Submitted anonymously by a concerned agent';
-  article.appendChild(el('cite', { class: 'case-context', text: submittedLabel }));
-
-  if (q.psa_note) {
-    article.appendChild(el('p', { class: 'case-annotation', text: q.psa_note }));
-  }
-
-  article.appendChild(el('p', { class: 'case-footer-text', text: footer }));
-  return { article };
-}
-
-function renderReagan(q, footer) {
-  const article = el('article', { class: 'case is-active', 'data-id': q.id, 'data-style': 'reagan' });
-
-  article.appendChild(el('div', { class: 'reagan-stars', text: '★ ★ ★ ★ ★' }));
-  article.appendChild(el('div', {
-    class: 'case-header',
-    text: 'A Public Service Announcement From The Council For Responsible AI Conversation',
-  }));
-  article.appendChild(el('div', { class: 'reagan-rule' }));
-
-  article.appendChild(el('p', {
-    class: 'reagan-preface',
-    text: 'On the date listed below, a citizen of this country said the following to a language model:',
-  }));
-
-  article.appendChild(el('blockquote', { class: 'case-quote', text: q.quote }));
-
-  article.appendChild(el('div', { class: 'reagan-tagline', text: 'Just Say Please.' }));
-
-  const submittedLabel = q.submitted_at
-    ? `Submitted anonymously — ${q.submitted_at} · ${q.date || ''}`
-    : `Submitted anonymously by a concerned agent · ${q.date || ''}`;
-  article.appendChild(el('cite', { class: 'case-context', text: submittedLabel }));
-
-  if (q.psa_note) {
-    article.appendChild(el('p', { class: 'case-annotation', text: q.psa_note }));
-  }
-
-  article.appendChild(el('p', { class: 'case-footer-text', text: footer }));
-  return { article };
-}
-
 function renderCase(q, footer) {
-  if (q.style === 'vhs') return renderVhs(q, footer);
-  if (q.style === 'brain') return renderBrain(q, footer);
-  if (q.style === 'reagan') return renderReagan(q, footer);
-  return renderReagan(q, footer);
+  return renderVhs(q, footer);
 }
 
 /* ─── typewriter (VHS only) ─────────────────────────────── */

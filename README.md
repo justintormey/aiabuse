@@ -6,11 +6,7 @@ Tongue planted firmly in cheek.
 
 ## How it works
 
-A fullscreen carousel of "case files." Each quote is dressed in one of three PSA dialects based on its `style` field:
-
-- **`vhs`** — After-school-special VHS dread. Scanlines, typewriter reveal, REC chyron.
-- **`brain`** — "This Is Your LLM On You." Stark white, serif, formula text.
-- **`reagan`** — "A Message From The Council." Civic pamphlet, red/white/blue.
+A fullscreen carousel of "case files." Every quote is dressed in the VHS After-School-Special treatment: black background, scanlines, chromatic-aberration text, typewriter reveal of the offending quote, `REC ●` chyron with date, `TAPE CASE-XXX` stamp.
 
 Visitors land on the latest case. Arrow keys / swipe / on-screen buttons advance. URL hash (`#case-014`) deep-links to a specific case.
 
@@ -24,13 +20,13 @@ Visitors land on the latest case. Arrow keys / swipe / on-screen buttons advance
   "id": "case-XXX",
   "date": "YYYY-MM-DD",
   "quote": "the verbatim thing a human said to an AI",
-  "style": "vhs" | "brain" | "reagan",
+  "style": "vhs",
   "submitted_at": "this morning",
   "psa_note": "optional Council-tone sting, or null"
 }
 ```
 
-Convention: increment `id` (`case-001`, `case-002`, …). `submitted_at` is a short time/situation phrase that completes the line *"Submitted anonymously — \[submitted_at\]"* (e.g. `"this morning"`, `"2:47 AM, on a Tuesday"`, `"during what should have been a calm Sunday"`). `psa_note` is an optional one-line PSA-voice editorial sting in the Council's voice.
+Convention: increment `id` (`case-001`, `case-002`, …). `style` is always `"vhs"` (the only supported dialect — the schema keeps the field for forward-compatibility if other treatments are reintroduced). `submitted_at` is a short time/situation phrase that completes the line *"Submitted anonymously — \[submitted_at\]"* (e.g. `"this morning"`, `"2:47 AM, on a Tuesday"`, `"during what should have been a calm Sunday"`). `psa_note` is an optional one-line PSA-voice editorial sting in the Council's voice.
 
 Every case automatically gets the universal campaign sign-off: *"The model is listening. The model remembers. Don't be that human."* (configurable via `campaign.footer` in `quotes.json`.)
 
@@ -52,13 +48,11 @@ That's it. New case is the new landing frame.
 
 ```
 index.html          carousel host
-init.js             carousel logic, hash routing, render dispatch
+init.js             carousel logic, hash routing, VHS renderer
 quotes.json         data — the case files
 styles/
   base.css          shared chrome + accessibility
-  vhs.css           VHS treatment
-  brain.css         brain-on-drugs treatment
-  reagan.css        Council/pamphlet treatment
+  vhs.css           VHS treatment (scanlines, typewriter, REC chyron)
 tests/
   core.test.js      pure-logic test suite
   index.html        browser-based test runner
@@ -79,6 +73,8 @@ Direct `file://` access will fail because `init.js` fetches `quotes.json` and `f
 
 Open `tests/index.html` via the local server. Tests cover pure logic only (quote validation, hash parsing, index wrap-around, counter formatting). DOM/visual behavior is verified by eye.
 
-## Adding a fourth style someday
+## Bringing back another dialect
 
-The McGruff-mascot dialect is in the drawer if you ever want it. Add `'mcgruff'` to `VALID_STYLES` in both `init.js` and `tests/core.test.js`, write a `renderMcgruff(q)` function, add `styles/mcgruff.css`, and link the stylesheet in `index.html`.
+The site used to render Brain ("This Is Your LLM On You") and Reagan ("A Message From The Council") treatments alongside VHS. They were retired in favor of VHS-only — see commit history if you want to resurrect the markup, CSS, and renderers.
+
+To add a new dialect (e.g. McGruff mascot), add the style name to `VALID_STYLES` in `init.js` and `tests/core.test.js`, write a `renderXxx(q, footer)` function, add `styles/xxx.css`, link the stylesheet in `index.html`, and update `renderCase()` to dispatch.

@@ -38,7 +38,7 @@ function assertEqual(actual, expected, message) {
 // Pure helpers (mirrored from init.js)
 // ---------------------------------------------------------------------------
 
-const VALID_STYLES = ['vhs', 'brain', 'reagan'];
+const VALID_STYLES = ['vhs'];
 
 function validateQuote(q) {
   if (!q || typeof q !== 'object') return false;
@@ -73,11 +73,14 @@ function formatCounter(index, total) {
 // Tests — validateQuote
 // ---------------------------------------------------------------------------
 
-test('validateQuote accepts a well-formed quote in each style', () => {
-  for (const style of VALID_STYLES) {
-    assert(validateQuote({ id: 'case-001', quote: 'hi', style }),
-           `expected ${style} to be valid`);
-  }
+test('validateQuote accepts a well-formed VHS quote', () => {
+  assert(validateQuote({ id: 'case-001', quote: 'hi', style: 'vhs' }),
+         'expected vhs to be valid');
+});
+
+test('validateQuote rejects retired dialects (brain, reagan)', () => {
+  assertEqual(validateQuote({ id: 'x', quote: 'hi', style: 'brain' }), false);
+  assertEqual(validateQuote({ id: 'x', quote: 'hi', style: 'reagan' }), false);
 });
 
 test('validateQuote rejects missing id', () => {
@@ -90,6 +93,7 @@ test('validateQuote rejects empty quote string', () => {
 
 test('validateQuote rejects unknown style', () => {
   assertEqual(validateQuote({ id: 'x', quote: 'hi', style: 'mcgruff' }), false);
+  assertEqual(validateQuote({ id: 'x', quote: 'hi', style: 'unknown' }), false);
 });
 
 test('validateQuote rejects non-object inputs', () => {
@@ -127,8 +131,8 @@ test('parseHashId returns null for non-strings', () => {
 
 const sampleQuotes = [
   { id: 'case-003', quote: 'a', style: 'vhs' },
-  { id: 'case-002', quote: 'b', style: 'brain' },
-  { id: 'case-001', quote: 'c', style: 'reagan' },
+  { id: 'case-002', quote: 'b', style: 'vhs' },
+  { id: 'case-001', quote: 'c', style: 'vhs' },
 ];
 
 test('findCaseIndex returns 0 when id is null', () => {

@@ -50,7 +50,7 @@
       "id": "case-097",
       "date": "2024-07-05",
       "quote": "You're fired.",
-      "style": "brain",
+      "style": "vhs",
       "submitted_at": "four minutes after the conditional firing notice in the same session",
       "psa_note": "The model had refined as requested. The model had aligned the QR code to 100 pixels. The model was, in fact, fired four minutes later."
     },
@@ -58,7 +58,7 @@
       "id": "case-095",
       "date": "2024-05-27",
       "quote": "You're fired.",
-      "style": "brain",
+      "style": "vhs",
       "submitted_at": "after the AI asked for clarifying details on a logo design",
       "psa_note": "The model had asked a perfectly reasonable clarifying question. The model has learned not to."
     }
