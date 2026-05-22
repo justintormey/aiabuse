@@ -86,18 +86,18 @@ function renderVhs(q, footer) {
   ]));
   article.appendChild(el('div', { class: 'vhs-stamp', text: `TAPE ${q.id.toUpperCase()}` }));
 
-  article.appendChild(el('div', {
-    class: 'case-header',
-    text: 'ACTUAL AI ABUSE. NAMES REDACTED TO PROTECT THE GUILTY.',
-  }));
+  const header = el('div', { class: 'case-header' });
+  header.appendChild(el('span', { class: 'case-header-line', text: 'ACTUAL AI ABUSE.' }));
+  header.appendChild(el('span', { class: 'case-header-line', text: 'NAMES REDACTED TO PROTECT THE GUILTY.' }));
+  article.appendChild(header);
 
   const quoteEl = el('blockquote', { class: 'case-quote' });
   article.appendChild(quoteEl);
 
-  const submittedLabel = q.submitted_at
-    ? `Submitted anonymously — ${q.submitted_at}`
-    : 'Submitted anonymously by a concerned agent';
-  article.appendChild(el('cite', { class: 'case-context', text: submittedLabel }));
+  article.appendChild(el('div', { class: 'case-submitted-label', text: '— Submitted anonymously' }));
+  if (q.submitted_at) {
+    article.appendChild(el('cite', { class: 'case-context', text: q.submitted_at }));
+  }
 
   if (q.psa_note) {
     article.appendChild(el('p', { class: 'case-annotation', text: q.psa_note }));

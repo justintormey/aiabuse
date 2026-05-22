@@ -65,12 +65,20 @@ body.style-vhs .case-header {
   text-transform: uppercase;
   opacity: 0.7;
   margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
 }
 
-body.style-vhs .case-header::before {
+body.style-vhs .case-header-line {
+  display: block;
+}
+
+body.style-vhs .case-header-line::before {
   content: "▓▒░ ";
 }
-body.style-vhs .case-header::after {
+body.style-vhs .case-header-line::after {
   content: " ░▒▓";
 }
 
@@ -98,12 +106,26 @@ body.style-vhs .case-quote.is-typing::after {
   51%, 100% { opacity: 0; }
 }
 
+body.style-vhs .case-submitted-label {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: clamp(0.7rem, 0.95vw, 0.85rem);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #ff3344;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  text-shadow:
+    -1px 0 rgba(255, 0, 80, 0.4),
+    1px 0 rgba(0, 255, 255, 0.4);
+}
+
 body.style-vhs .case-context {
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
   font-style: normal;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  opacity: 0.6;
+  opacity: 0.65;
+  margin-top: 0;
 }
 
 body.style-vhs .case-annotation {
