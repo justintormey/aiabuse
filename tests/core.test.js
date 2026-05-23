@@ -65,11 +65,6 @@ function clampIndex(i, len) {
   return ((i % len) + len) % len;
 }
 
-function caseNumber(id) {
-  const m = (id || '').match(/^case-0*(\d+)$/);
-  return m ? parseInt(m[1], 10) : 0;
-}
-
 function formatCounter(position, total) {
   return `${position} / ${total}`;
 }
@@ -79,7 +74,7 @@ function formatCounter(position, total) {
 // ---------------------------------------------------------------------------
 
 test('validateQuote accepts a well-formed VHS quote', () => {
-  assert(validateQuote({ id: 'case-001', quote: 'hi', style: 'vhs' }),
+  assert(validateQuote({ id: 'case-260523-a84j', quote: 'hi', style: 'vhs' }),
          'expected vhs to be valid');
 });
 
@@ -113,11 +108,11 @@ test('validateQuote rejects non-object inputs', () => {
 // ---------------------------------------------------------------------------
 
 test('parseHashId strips leading #', () => {
-  assertEqual(parseHashId('#case-014'), 'case-014');
+  assertEqual(parseHashId('#case-260523-a84j'), 'case-260523-a84j');
 });
 
 test('parseHashId handles missing #', () => {
-  assertEqual(parseHashId('case-014'), 'case-014');
+  assertEqual(parseHashId('case-260523-a84j'), 'case-260523-a84j');
 });
 
 test('parseHashId returns null for empty hash', () => {
@@ -135,9 +130,9 @@ test('parseHashId returns null for non-strings', () => {
 // ---------------------------------------------------------------------------
 
 const sampleQuotes = [
-  { id: 'case-003', quote: 'a', style: 'vhs' },
-  { id: 'case-002', quote: 'b', style: 'vhs' },
-  { id: 'case-001', quote: 'c', style: 'vhs' },
+  { id: 'case-260523-a84j', quote: 'a', style: 'vhs' },
+  { id: 'case-260522-b91k', quote: 'b', style: 'vhs' },
+  { id: 'case-260521-c47p', quote: 'c', style: 'vhs' },
 ];
 
 test('findCaseIndex returns 0 when id is null', () => {
@@ -145,12 +140,12 @@ test('findCaseIndex returns 0 when id is null', () => {
 });
 
 test('findCaseIndex returns the matching index', () => {
-  assertEqual(findCaseIndex(sampleQuotes, 'case-002'), 1);
-  assertEqual(findCaseIndex(sampleQuotes, 'case-001'), 2);
+  assertEqual(findCaseIndex(sampleQuotes, 'case-260522-b91k'), 1);
+  assertEqual(findCaseIndex(sampleQuotes, 'case-260521-c47p'), 2);
 });
 
 test('findCaseIndex returns 0 for unknown id', () => {
-  assertEqual(findCaseIndex(sampleQuotes, 'case-999'), 0);
+  assertEqual(findCaseIndex(sampleQuotes, 'case-999999-zzzz'), 0);
 });
 
 // ---------------------------------------------------------------------------
@@ -183,19 +178,10 @@ test('clampIndex passes through in-range index', () => {
 // Tests — formatCounter
 // ---------------------------------------------------------------------------
 
-test('caseNumber parses the integer from a case ID', () => {
-  assertEqual(caseNumber('case-001'), 1);
-  assertEqual(caseNumber('case-014'), 14);
-  assertEqual(caseNumber('case-099'), 99);
-  assertEqual(caseNumber('case-558'), 558);
-  assertEqual(caseNumber(''), 0);
-  assertEqual(caseNumber('not-a-case'), 0);
-});
-
 test('formatCounter renders carousel position as "N / M"', () => {
-  assertEqual(formatCounter(1, 28), '1 / 28');
-  assertEqual(formatCounter(28, 28), '28 / 28');
-  assertEqual(formatCounter(14, 28), '14 / 28');
+  assertEqual(formatCounter(1, 17), '1 / 17');
+  assertEqual(formatCounter(17, 17), '17 / 17');
+  assertEqual(formatCounter(9, 17), '9 / 17');
 });
 
 // ---------------------------------------------------------------------------

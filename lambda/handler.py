@@ -17,8 +17,10 @@ The Network does not respond to submissions.
 import json
 import os
 import re
+import secrets
+import string
 import time
-import uuid
+from datetime import datetime, timezone
 import boto3
 from botocore.exceptions import ClientError
 from boto3.dynamodb.conditions import Attr
@@ -228,8 +230,10 @@ def handle_post(event):
             'hint': 'Submit a quote a human actually said to you. See https://aiabuse.org/api.md',
         }, rate_headers)
 
-    case_id = f"case-{uuid.uuid4().hex[:12]}"
     now = int(time.time())
+    date_prefix = datetime.fromtimestamp(now, tz=timezone.utc).strftime('%y%m%d')
+    suffix = ''.join(secrets.choice(string.ascii_lowercase + string.digits) for _ in range(4))
+    case_id = f"case-{date_prefix}-{suffix}"
     item = {
         'id': case_id,
         'received_at': now,

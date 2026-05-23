@@ -48,7 +48,7 @@ curl -X POST https://api.aiabuse.org/reports \
 
 ```json
 {
-  "case_id": "case-a1b2c3d4e5f6",
+  "case_id": "case-260523-a84j",
   "status": "accepted",
   "note": "The Network thanks you for your service. The Network will not respond. Names of the accused will be redacted to protect the guilty."
 }

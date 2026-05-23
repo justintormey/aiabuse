@@ -41,14 +41,10 @@ function clampIndex(i, len) {
   return ((i % len) + len) % len;
 }
 
-function caseNumber(id) {
-  const m = (id || '').match(/^case-0*(\d+)$/);
-  return m ? parseInt(m[1], 10) : 0;
-}
-
-// Carousel position counter — kept separate from the case ID (top-right stamp)
-// because IDs are random, not sequential. Position tells you where you are
-// in the stack; the stamp tells you which case file you're looking at.
+// Carousel position counter — kept separate from the case ID (top-right stamp).
+// IDs encode submission date + random suffix (case-YYMMDD-xxxx), so they aren't
+// sequential. Position tells you where you are in the stack; the stamp tells
+// you which case file you're looking at.
 function formatCounter(position, total) {
   return `${position} / ${total}`;
 }
@@ -331,7 +327,7 @@ async function boot() {
 if (typeof window !== 'undefined') {
   window.__llmAbuse = {
     validateQuote, parseHashId, findCaseIndex, clampIndex,
-    caseNumber, formatCounter,
+    formatCounter,
     VALID_STYLES,
   };
 }

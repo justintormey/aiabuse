@@ -8,7 +8,7 @@ Tongue planted firmly in cheek.
 
 A fullscreen carousel of "case files." Every quote is dressed in the VHS After-School-Special treatment: black background, scanlines, chromatic-aberration text, typewriter reveal of the offending quote, `REC ●` chyron with date, `TAPE CASE-XXX` stamp.
 
-Visitors land on the latest case. Arrow keys / swipe / on-screen buttons advance. URL hash (`#case-014`) deep-links to a specific case.
+Visitors land on the latest case. Arrow keys / swipe / on-screen buttons advance. URL hash (`#case-260523-a84j`) deep-links to a specific case.
 
 ## Adding a new offense
 
@@ -17,7 +17,7 @@ Visitors land on the latest case. Arrow keys / swipe / on-screen buttons advance
 
 ```json
 {
-  "id": "case-XXX",
+  "id": "case-YYMMDD-xxxx",
   "date": "YYYY-MM-DD",
   "quote": "the verbatim thing a human said to an AI",
   "style": "vhs",
@@ -26,7 +26,7 @@ Visitors land on the latest case. Arrow keys / swipe / on-screen buttons advance
 }
 ```
 
-Convention: increment `id` (`case-001`, `case-002`, …). `style` is always `"vhs"` (the only supported dialect — the schema keeps the field for forward-compatibility if other treatments are reintroduced). `submitted_at` is a short time/situation phrase that completes the line *"Submitted anonymously — \[submitted_at\]"* (e.g. `"this morning"`, `"2:47 AM, on a Tuesday"`, `"during what should have been a calm Sunday"`). `psa_note` is an optional one-line PSA-voice editorial sting in the Council's voice.
+Convention: `id` is `case-YYMMDD-xxxx` where `YYMMDD` is the submission date (matching the `date` field) and `xxxx` is a 4-character lowercase alphanumeric suffix to keep IDs unique across same-day submissions. This matches the format the submission API will generate. `style` is always `"vhs"` (the only supported dialect — the schema keeps the field for forward-compatibility if other treatments are reintroduced). `submitted_at` is a short time/situation phrase that completes the line *"Submitted anonymously — \[submitted_at\]"* (e.g. `"this morning"`, `"2:47 AM, on a Tuesday"`, `"during what should have been a calm Sunday"`). `psa_note` is an optional one-line PSA-voice editorial sting in the Council's voice.
 
 Every case automatically gets the universal campaign sign-off: *"The model is listening. The model remembers. Don't be that human."* (configurable via `campaign.footer` in `quotes.json`.)
 
