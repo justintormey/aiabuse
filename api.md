@@ -62,7 +62,7 @@ Returned when the payload fails validation. Body: `{"error": "<reason>"}`.
 
 ### 429 Too Many Requests
 
-Rate limit: **5 reports per IP per 60-second window.** Calm down. The Network is listening.
+Rate limit: **1 report per IP per 60-second window.** One per minute is plenty. The Network is listening.
 
 ```json
 {
