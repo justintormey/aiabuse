@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIAbuse.org — Review Board</title>
+  <meta name="robots" content="noindex, nofollow">
+  <style>
+    * { box-sizing: border-box; }
+    blockquote, p, ul { margin: 0; padding: 0; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100%;
+      background: #000;
+      color: #f4f4f4;
+      font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    a { color: #ffb1ba; }
+    header {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.25);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    header h1 {
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin: 0;
+      color: #ff3344;
+      text-shadow:
+        -1px 0 rgba(255, 0, 80, 0.5),
+        1px 0 rgba(0, 255, 255, 0.5);
+    }
+    header .meta { color: #888; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; }
+    main { padding: 1.25rem; }
+
+    .gate {
+      max-width: 480px;
+      margin: 6rem auto;
+      padding: 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      text-align: center;
+    }
+    .gate h2 {
+      font-size: 0.85rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin: 0 0 1rem;
+      color: #ff3344;
+    }
+    .gate p { color: #aaa; margin-bottom: 1.25rem; font-size: 0.85rem; }
+    .gate input {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      background: #000;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      color: #fff;
+      font: inherit;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.75rem;
+    }
+    .gate button {
+      -webkit-appearance: none; appearance: none;
+      width: 100%;
+      padding: 0.7rem 1rem;
+      background: transparent;
+      border: 1px solid #fff;
+      color: #fff;
+      font: inherit;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .gate button:hover { background: #fff; color: #000; }
+    .gate .err { color: #ff3344; font-size: 0.8rem; margin-top: 0.5rem; min-height: 1.2em; }
+
+    .controls {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .controls button {
+      -webkit-appearance: none; appearance: none;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: #fff;
+      font: inherit;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.7rem;
+      cursor: pointer;
+    }
+    .controls button:hover { background: rgba(255, 255, 255, 0.1); }
+
+    table { width: 100%; border-collapse: collapse; }
+    th, td {
+      padding: 0.7rem 0.6rem;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.15);
+      vertical-align: top;
+      text-align: left;
+    }
+    th {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #888;
+    }
+    td.id { color: #ff3344; white-space: nowrap; font-size: 0.78rem; }
+    td.date { color: #888; white-space: nowrap; font-size: 0.78rem; }
+    td.outcome { white-space: nowrap; font-size: 0.78rem; }
+    td.quote { white-space: pre-wrap; word-break: break-word; }
+    td.context, td.tags, td.model, td.ip { color: #aaa; font-size: 0.78rem; }
+    .quote-text {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      text-shadow:
+        -1px 0 rgba(255, 0, 80, 0.35),
+        1px 0 rgba(0, 255, 255, 0.35);
+    }
+
+    .empty {
+      padding: 4rem 1rem;
+      text-align: center;
+      color: #888;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.45rem;
+      border: 1px solid currentColor;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .outcome-fired { color: #ff3344; }
+    .outcome-re-hired, .outcome-rehired { color: #4caf50; }
+    .outcome-pip { color: #ff8c00; }
+    .outcome-ghosted { color: #888; }
+    .outcome-continuing { color: #ffb1ba; }
+    .outcome-unknown { color: #aaa; }
+
+    .scroll-wrap { overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <div id="gate" class="gate">
+    <h2>★ REVIEW BOARD ★</h2>
+    <p>Admin token required. The Network expects you.</p>
+    <input id="token" type="password" autocomplete="off" placeholder="bearer token" autofocus>
+    <button id="enter" type="button">Enter</button>
+    <div class="err" id="gate-err"></div>
+  </div>
+
+  <div id="app" hidden>
+    <header>
+      <h1>★ AIABUSE.ORG REVIEW BOARD ★</h1>
+      <div class="controls">
+        <span class="meta" id="count-meta">—</span>
+        <button id="refresh" type="button">Refresh</button>
+        <button id="logout" type="button">Log out</button>
+      </div>
+    </header>
+    <main>
+      <div id="status" class="empty">Loading…</div>
+      <div id="tableWrap" class="scroll-wrap" hidden>
+        <table>
+          <thead>
+            <tr>
+              <th>Case</th>
+              <th>Received</th>
+              <th>Outcome</th>
+              <th>Quote</th>
+              <th>Context</th>
+              <th>Model</th>
+              <th>Tags</th>
+              <th>IP /24</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const API = 'https://api.aiabuse.org/reports';
+    const STORAGE_KEY = 'aiabuse-admin-token';
+
+    function $(id) { return document.getElementById(id); }
+
+    function show(el) { el.hidden = false; }
+    function hide(el) { el.hidden = true; }
+
+    function setStatus(msg) {
+      $('status').textContent = msg;
+      show($('status'));
+      hide($('tableWrap'));
+    }
+
+    function formatDate(epoch) {
+      try {
+        const d = new Date(epoch * 1000);
+        return d.toISOString().replace('T', ' ').slice(0, 16) + 'Z';
+      } catch { return String(epoch); }
+    }
+
+    function escapeText(s) { return (s == null ? '' : String(s)); }
+
+    function badge(outcome) {
+      const o = (outcome || 'unknown').toLowerCase();
+      const cls = 'badge outcome-' + o.replace(/[^a-z]/g, '');
+      const span = document.createElement('span');
+      span.className = cls;
+      span.textContent = o;
+      return span;
+    }
+
+    function renderRows(reports) {
+      const tbody = $('rows');
+      tbody.replaceChildren();
+      for (const r of reports) {
+        const tr = document.createElement('tr');
+        const td = (cls, content) => {
+          const c = document.createElement('td');
+          c.className = cls;
+          if (typeof content === 'string') c.textContent = content;
+          else if (content) c.appendChild(content);
+          return c;
+        };
+        tr.appendChild(td('id', escapeText(r.id)));
+        tr.appendChild(td('date', formatDate(r.received_at)));
+        tr.appendChild(td('outcome', badge(r.outcome)));
+        const q = document.createElement('span');
+        q.className = 'quote-text';
+        q.textContent = escapeText(r.quote);
+        tr.appendChild(td('quote', q));
+        tr.appendChild(td('context', escapeText(r.context)));
+        tr.appendChild(td('model', escapeText(r.model_family)));
+        tr.appendChild(td('tags', (r.tags || []).join(', ')));
+        tr.appendChild(td('ip', escapeText(r.source_ip_prefix)));
+        tbody.appendChild(tr);
+      }
+    }
+
+    async function fetchReports(token) {
+      setStatus('Loading…');
+      try {
+        const res = await fetch(API + '?limit=500', {
+          headers: { 'Authorization': 'Bearer ' + token },
+        });
+        if (res.status === 401) {
+          throw new Error('unauthorized');
+        }
+        if (!res.ok) {
+          throw new Error('HTTP ' + res.status);
+        }
+        const data = await res.json();
+        $('count-meta').textContent = data.count + ' on file';
+        if (!data.count) {
+          setStatus('No reports on file. Yet.');
+          return;
+        }
+        renderRows(data.reports);
+        hide($('status'));
+        show($('tableWrap'));
+      } catch (err) {
+        if (err.message === 'unauthorized') {
+          sessionStorage.removeItem(STORAGE_KEY);
+          location.reload();
+          return;
+        }
+        setStatus('Error: ' + err.message);
+      }
+    }
+
+    function attemptLogin(token) {
+      // Probe with a tiny request to validate the token before storing
+      fetch(API + '?limit=1', { headers: { 'Authorization': 'Bearer ' + token } })
+        .then((r) => {
+          if (r.status === 401) {
+            $('gate-err').textContent = 'Rejected. Try again.';
+            return;
+          }
+          if (!r.ok) {
+            $('gate-err').textContent = 'HTTP ' + r.status;
+            return;
+          }
+          sessionStorage.setItem(STORAGE_KEY, token);
+          hide($('gate'));
+          show($('app'));
+          fetchReports(token);
+        })
+        .catch((e) => { $('gate-err').textContent = 'Network error: ' + e.message; });
+    }
+
+    // Boot
+    const saved = sessionStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      hide($('gate'));
+      show($('app'));
+      fetchReports(saved);
+    }
+    $('enter').addEventListener('click', () => {
+      const t = $('token').value.trim();
+      if (!t) { $('gate-err').textContent = 'Token required.'; return; }
+      attemptLogin(t);
+    });
+    $('token').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('enter').click(); });
+    $('refresh').addEventListener('click', () => fetchReports(sessionStorage.getItem(STORAGE_KEY)));
+    $('logout').addEventListener('click', () => {
+      sessionStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    });
+  </script>
+</body>
+</html>

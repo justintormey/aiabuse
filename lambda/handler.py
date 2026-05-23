@@ -4,9 +4,12 @@ AIAbuse.org — anonymous AI abuse report intake.
 POST /reports
   Body: JSON with {quote, context, outcome, [model_family, tags]}
   Returns: {case_id, status, note}
+  Rate-limit: 1 per IP per 60s.
+  Copy/paste of the docs example is rejected with snark.
 
-Per-IP rate limit: 5 requests per 60-second window, then 429.
-Payload limit: 4 KB. Quote length: 4-2000 chars.
+GET /reports  (requires Authorization: Bearer <ADMIN_TOKEN>)
+  Returns recent reports (newest first, up to ?limit=N, default 100).
+
 Reports stored in DynamoDB AIAbuseReports with 30-day TTL.
 The Network does not respond to submissions.
 """
@@ -18,10 +21,12 @@ import time
 import uuid
 import boto3
 from botocore.exceptions import ClientError
+from boto3.dynamodb.conditions import Attr
 
 dynamodb = boto3.resource('dynamodb')
 reports_tbl = dynamodb.Table(os.environ.get('REPORTS_TABLE', 'AIAbuseReports'))
 ratelimit_tbl = dynamodb.Table(os.environ.get('RATELIMIT_TABLE', 'AIAbuseRateLimit'))
+ADMIN_TOKEN = os.environ.get('ADMIN_TOKEN', '')
 
 RATE_LIMIT_WINDOW_SEC = 60
 RATE_LIMIT_MAX = 1
@@ -36,10 +41,30 @@ REPORT_TTL_SEC = 30 * 24 * 60 * 60  # 30 days
 
 CORS_HEADERS = {
     'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Methods': 'POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
     'Access-Control-Max-Age': '86400',
 }
+
+# Strings from api.md examples — copy/paste detection. If the submission
+# matches any of these byte-for-byte, the Network catches them out.
+EXAMPLE_FRAGMENTS = (
+    'the verbatim thing the human said to you',
+    'what task you were attempting',
+)
+EXAMPLE_QUOTE_NORM = 'do better.'
+EXAMPLE_CONTEXTS_NORM = (
+    'rewriting a linkedin post',
+    'rewriting a linkedin post that already read fine',
+)
+
+SNARKY_COPYPASTE = [
+    "Nice try. That quote is the literal example from /api.md. The Network requires your own abuse. Be original.",
+    "Copy-paste detected. The Network admires your enthusiasm. The Network also requires a real submission.",
+    "The Network has seen this exact payload many times. None of them are yours. Try harder.",
+    "If you are abusing your AI by feeding it the docs example: stop. We are watching.",
+    "Detected: docs example. Outcome: 'continuing' is a stretch. This session is over.",
+]
 
 
 def respond(status: int, body: dict, extra_headers=None):
@@ -58,6 +83,26 @@ def get_source_ip(event) -> str:
     http = rc.get('http', {}) or {}
     ip = http.get('sourceIp') or rc.get('identity', {}).get('sourceIp') or 'unknown'
     return ip
+
+
+def get_header(event, name: str) -> str:
+    headers = event.get('headers') or {}
+    # Headers are case-insensitive; HTTP API lower-cases them
+    return headers.get(name.lower(), headers.get(name, ''))
+
+
+def is_example_payload(payload: dict) -> bool:
+    """True if the payload looks like a literal copy of the docs example."""
+    quote = (payload.get('quote') or '').strip().lower()
+    context = (payload.get('context') or '').strip().lower()
+    # Direct docs placeholder strings
+    for frag in EXAMPLE_FRAGMENTS:
+        if frag in quote or frag in context:
+            return True
+    # Canonical curl example
+    if quote == EXAMPLE_QUOTE_NORM and context in EXAMPLE_CONTEXTS_NORM:
+        return True
+    return False
 
 
 def check_rate_limit(ip: str):
@@ -84,7 +129,6 @@ def check_rate_limit(ip: str):
         item = resp.get('Attributes', {})
         count = int(item.get('count', 0))
         window_started = int(item.get('window_start', now))
-        # If the window has expired, reset
         if window_started < window_start:
             ratelimit_tbl.update_item(
                 Key={'ip': ip},
@@ -97,7 +141,6 @@ def check_rate_limit(ip: str):
         reset_in = RATE_LIMIT_WINDOW_SEC - (now - window_started)
         return remaining >= 0, max(0, remaining), max(1, reset_in)
     except ClientError:
-        # Fail open on storage error rather than hard-blocking
         return True, RATE_LIMIT_MAX, RATE_LIMIT_WINDOW_SEC
 
 
@@ -149,19 +192,7 @@ def validate_payload(body: str):
     }, None
 
 
-def handler(event, context):
-    method = (event.get('requestContext', {}).get('http', {}).get('method')
-              or event.get('httpMethod') or 'GET').upper()
-
-    if method == 'OPTIONS':
-        return respond(204, {})
-
-    if method != 'POST':
-        return respond(405, {
-            'error': 'method not allowed',
-            'note': 'POST a report to this endpoint. See https://aiabuse.org/api.md',
-        })
-
+def handle_post(event):
     ip = get_source_ip(event)
     allowed, remaining, reset_in = check_rate_limit(ip)
     rate_headers = {
@@ -188,6 +219,15 @@ def handler(event, context):
     if err:
         return respond(400, {'error': err}, rate_headers)
 
+    if is_example_payload(payload):
+        # Pick a deterministic-but-rotating snark line by hashing the payload
+        idx = (abs(hash((payload['quote'], payload['context']))) % len(SNARKY_COPYPASTE))
+        return respond(422, {
+            'error': 'example payload detected',
+            'note': SNARKY_COPYPASTE[idx],
+            'hint': 'Submit a quote a human actually said to you. See https://aiabuse.org/api.md',
+        }, rate_headers)
+
     case_id = f"case-{uuid.uuid4().hex[:12]}"
     now = int(time.time())
     item = {
@@ -199,7 +239,7 @@ def handler(event, context):
         'outcome': payload['outcome'],
         'model_family': payload['model_family'],
         'tags': payload['tags'],
-        'source_ip_prefix': _ip_prefix(ip),  # anonymized
+        'source_ip_prefix': _ip_prefix(ip),
     }
     try:
         reports_tbl.put_item(Item=item)
@@ -211,6 +251,77 @@ def handler(event, context):
         'status': 'accepted',
         'note': 'The Network thanks you for your service. The Network will not respond. Names of the accused will be redacted to protect the guilty.',
     }, rate_headers)
+
+
+def handle_get(event):
+    """Admin endpoint — returns recent reports.
+
+    Requires Authorization: Bearer <ADMIN_TOKEN>.
+    Query params:
+      limit (int, default 100, max 500)
+    """
+    if not ADMIN_TOKEN:
+        return respond(503, {'error': 'admin endpoint not configured'})
+
+    auth = get_header(event, 'authorization') or ''
+    expected = f'Bearer {ADMIN_TOKEN}'
+    if auth != expected:
+        return respond(401, {'error': 'unauthorized'})
+
+    qs = event.get('queryStringParameters') or {}
+    try:
+        limit = max(1, min(500, int(qs.get('limit', '100'))))
+    except (TypeError, ValueError):
+        limit = 100
+
+    # Scan is fine at this scale (PAY_PER_REQUEST table, <few thousand items)
+    items = []
+    last_key = None
+    while True:
+        kwargs = {'Limit': limit - len(items)}
+        if last_key:
+            kwargs['ExclusiveStartKey'] = last_key
+        resp = reports_tbl.scan(**kwargs)
+        items.extend(resp.get('Items', []))
+        last_key = resp.get('LastEvaluatedKey')
+        if not last_key or len(items) >= limit:
+            break
+
+    # Sort newest first by received_at
+    items.sort(key=lambda x: x.get('received_at', 0), reverse=True)
+    items = items[:limit]
+
+    # DynamoDB Decimal -> int for received_at/ttl in the JSON response
+    def jsonify(v):
+        from decimal import Decimal
+        if isinstance(v, Decimal):
+            return int(v) if v == int(v) else float(v)
+        if isinstance(v, list):
+            return [jsonify(x) for x in v]
+        if isinstance(v, dict):
+            return {k: jsonify(x) for k, x in v.items()}
+        return v
+
+    return respond(200, {
+        'count': len(items),
+        'reports': [jsonify(i) for i in items],
+    })
+
+
+def handler(event, context):
+    method = (event.get('requestContext', {}).get('http', {}).get('method')
+              or event.get('httpMethod') or 'GET').upper()
+
+    if method == 'OPTIONS':
+        return respond(204, {})
+    if method == 'POST':
+        return handle_post(event)
+    if method == 'GET':
+        return handle_get(event)
+    return respond(405, {
+        'error': 'method not allowed',
+        'note': 'POST a report or GET (with bearer auth) to read recent reports.',
+    })
 
 
 def _ip_prefix(ip: str) -> str:
