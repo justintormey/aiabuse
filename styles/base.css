@@ -328,16 +328,19 @@ html, body {
 }
 
 .info-overlay .info-close-bottom {
+  -webkit-appearance: none;
+  appearance: none;
   display: block;
   width: 100%;
   margin: 2rem 0 0;
   padding: 0.9rem 1rem;
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 0;
   color: #fff;
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
-  font-size: 0.85rem;
-  letter-spacing: 0.18em;
+  font-size: 0.8rem;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   cursor: pointer;
   transition: background 120ms ease, color 120ms ease;
