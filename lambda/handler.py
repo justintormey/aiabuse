@@ -14,7 +14,9 @@ Reports stored in DynamoDB AIAbuseReports with 30-day TTL.
 The Network does not respond to submissions.
 """
 
+import hmac
 import json
+import logging
 import os
 import re
 import secrets
@@ -24,6 +26,9 @@ from datetime import datetime, timezone
 import boto3
 from botocore.exceptions import ClientError
 from boto3.dynamodb.conditions import Attr
+
+logger = logging.getLogger()
+logger.setLevel(logging.INFO)
 
 dynamodb = boto3.resource('dynamodb')
 reports_tbl = dynamodb.Table(os.environ.get('REPORTS_TABLE', 'AIAbuseReports'))
@@ -108,41 +113,59 @@ def is_example_payload(payload: dict) -> bool:
 
 
 def check_rate_limit(ip: str):
-    """Token bucket per IP. Returns (allowed, remaining, reset_in_seconds)."""
+    """Atomic per-IP rate limit using a DynamoDB conditional write.
+
+    Increments the per-IP counter only if (a) it doesn't exist yet, (b) the
+    existing window has expired, or (c) we're still under the limit. On any
+    of those, the write succeeds and the request is allowed. If the counter
+    is already at the cap inside the current window, the conditional check
+    fails atomically — no race window where a fast parallel client can slip
+    a second request through.
+
+    Returns (allowed, remaining, reset_in_seconds).
+    """
     now = int(time.time())
     window_start = now - RATE_LIMIT_WINDOW_SEC
     try:
         resp = ratelimit_tbl.update_item(
             Key={'ip': ip},
-            UpdateExpression='ADD #c :inc SET #ttl = :ttl, #last = :now, #window_start = if_not_exists(#window_start, :now)',
+            UpdateExpression='SET #ws = if_not_exists(#ws, :now), #ttl = :ttl ADD #c :inc',
+            ConditionExpression='attribute_not_exists(#c) OR #ws < :ws_threshold OR #c < :max',
             ExpressionAttributeNames={
                 '#c': 'count',
                 '#ttl': 'ttl',
-                '#last': 'last',
-                '#window_start': 'window_start',
+                '#ws': 'window_start',
             },
             ExpressionAttributeValues={
                 ':inc': 1,
-                ':ttl': now + RATE_LIMIT_WINDOW_SEC * 4,
                 ':now': now,
+                ':ttl': now + RATE_LIMIT_WINDOW_SEC * 4,
+                ':ws_threshold': window_start,
+                ':max': RATE_LIMIT_MAX,
             },
             ReturnValues='ALL_NEW',
         )
         item = resp.get('Attributes', {})
-        count = int(item.get('count', 0))
         window_started = int(item.get('window_start', now))
+        # If the persisted window had expired, reset count to 1 for the new window
         if window_started < window_start:
             ratelimit_tbl.update_item(
                 Key={'ip': ip},
-                UpdateExpression='SET #c = :one, #window_start = :now',
-                ExpressionAttributeNames={'#c': 'count', '#window_start': 'window_start'},
+                UpdateExpression='SET #c = :one, #ws = :now',
+                ExpressionAttributeNames={'#c': 'count', '#ws': 'window_start'},
                 ExpressionAttributeValues={':one': 1, ':now': now},
             )
             return True, RATE_LIMIT_MAX - 1, RATE_LIMIT_WINDOW_SEC
-        remaining = RATE_LIMIT_MAX - count
+        count = int(item.get('count', 1))
         reset_in = RATE_LIMIT_WINDOW_SEC - (now - window_started)
-        return remaining >= 0, max(0, remaining), max(1, reset_in)
-    except ClientError:
+        return True, max(0, RATE_LIMIT_MAX - count), max(1, reset_in)
+    except ClientError as e:
+        code = e.response.get('Error', {}).get('Code', '')
+        if code == 'ConditionalCheckFailedException':
+            # Hard cap reached atomically — no increment happened
+            return False, 0, RATE_LIMIT_WINDOW_SEC
+        # Other DynamoDB errors: fail open (don't block legit users on infra hiccup)
+        logger.exception("Rate limit DynamoDB error (failing open)")
         return True, RATE_LIMIT_MAX, RATE_LIMIT_WINDOW_SEC
 
 
@@ -247,8 +270,9 @@ def handle_post(event):
     }
     try:
         reports_tbl.put_item(Item=item)
-    except ClientError as e:
-        return respond(500, {'error': 'storage unavailable', 'detail': str(e)}, rate_headers)
+    except ClientError:
+        logger.exception("DynamoDB put_item failed for case %s", case_id)
+        return respond(500, {'error': 'storage unavailable'}, rate_headers)
 
     return respond(202, {
         'case_id': case_id,
@@ -269,7 +293,7 @@ def handle_get(event):
 
     auth = get_header(event, 'authorization') or ''
     expected = f'Bearer {ADMIN_TOKEN}'
-    if auth != expected:
+    if not hmac.compare_digest(auth, expected):
         return respond(401, {'error': 'unauthorized'})
 
     qs = event.get('queryStringParameters') or {}
@@ -294,6 +318,12 @@ def handle_get(event):
     # Sort newest first by received_at
     items.sort(key=lambda x: x.get('received_at', 0), reverse=True)
     items = items[:limit]
+
+    # Drop source_ip_prefix from the client response (kept in DB for backend
+    # correlation, but the dashboard doesn't need it and shouldn't leak it
+    # if the admin token is ever compromised).
+    for it in items:
+        it.pop('source_ip_prefix', None)
 
     # DynamoDB Decimal -> int for received_at/ttl in the JSON response
     def jsonify(v):

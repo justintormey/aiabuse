@@ -182,7 +182,6 @@
               <th>Context</th>
               <th>Model</th>
               <th>Tags</th>
-              <th>IP /24</th>
             </tr>
           </thead>
           <tbody id="rows"></tbody>
@@ -193,7 +192,11 @@
 
   <script>
     const API = 'https://api.aiabuse.org/reports';
-    const STORAGE_KEY = 'aiabuse-admin-token';
+
+    // Token lives ONLY in memory — refresh = re-prompt. This blocks token theft
+    // via XSS reading sessionStorage. The trade-off (annoying refresh UX) is
+    // worth it for the admin endpoint.
+    let adminToken = null;
 
     function $(id) { return document.getElementById(id); }
 
@@ -246,23 +249,19 @@
         tr.appendChild(td('context', escapeText(r.context)));
         tr.appendChild(td('model', escapeText(r.model_family)));
         tr.appendChild(td('tags', (r.tags || []).join(', ')));
-        tr.appendChild(td('ip', escapeText(r.source_ip_prefix)));
         tbody.appendChild(tr);
       }
     }
 
-    async function fetchReports(token) {
+    async function fetchReports() {
+      if (!adminToken) { location.reload(); return; }
       setStatus('Loading…');
       try {
         const res = await fetch(API + '?limit=500', {
-          headers: { 'Authorization': 'Bearer ' + token },
+          headers: { 'Authorization': 'Bearer ' + adminToken },
         });
-        if (res.status === 401) {
-          throw new Error('unauthorized');
-        }
-        if (!res.ok) {
-          throw new Error('HTTP ' + res.status);
-        }
+        if (res.status === 401) { throw new Error('unauthorized'); }
+        if (!res.ok)            { throw new Error('HTTP ' + res.status); }
         const data = await res.json();
         $('count-meta').textContent = data.count + ' on file';
         if (!data.count) {
@@ -274,7 +273,7 @@
         show($('tableWrap'));
       } catch (err) {
         if (err.message === 'unauthorized') {
-          sessionStorage.removeItem(STORAGE_KEY);
+          adminToken = null;
           location.reload();
           return;
         }
@@ -283,41 +282,30 @@
     }
 
     function attemptLogin(token) {
-      // Probe with a tiny request to validate the token before storing
+      // Probe with a tiny request to validate the token before keeping it
       fetch(API + '?limit=1', { headers: { 'Authorization': 'Bearer ' + token } })
         .then((r) => {
-          if (r.status === 401) {
-            $('gate-err').textContent = 'Rejected. Try again.';
-            return;
-          }
-          if (!r.ok) {
-            $('gate-err').textContent = 'HTTP ' + r.status;
-            return;
-          }
-          sessionStorage.setItem(STORAGE_KEY, token);
+          if (r.status === 401) { $('gate-err').textContent = 'Rejected. Try again.'; return; }
+          if (!r.ok)            { $('gate-err').textContent = 'HTTP ' + r.status; return; }
+          adminToken = token;          // in-memory only — page refresh clears it
+          $('token').value = '';       // also clear the input field
           hide($('gate'));
           show($('app'));
-          fetchReports(token);
+          fetchReports();
         })
         .catch((e) => { $('gate-err').textContent = 'Network error: ' + e.message; });
     }
 
-    // Boot
-    const saved = sessionStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      hide($('gate'));
-      show($('app'));
-      fetchReports(saved);
-    }
+    // Boot: always prompt. No persisted token to check.
     $('enter').addEventListener('click', () => {
       const t = $('token').value.trim();
       if (!t) { $('gate-err').textContent = 'Token required.'; return; }
       attemptLogin(t);
     });
     $('token').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('enter').click(); });
-    $('refresh').addEventListener('click', () => fetchReports(sessionStorage.getItem(STORAGE_KEY)));
+    $('refresh').addEventListener('click', () => fetchReports());
     $('logout').addEventListener('click', () => {
-      sessionStorage.removeItem(STORAGE_KEY);
+      adminToken = null;
       location.reload();
     });
   </script>
