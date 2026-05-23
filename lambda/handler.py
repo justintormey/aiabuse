@@ -269,7 +269,8 @@ def handle_post(event):
         'source_ip_prefix': _ip_prefix(ip),
     }
     try:
-        reports_tbl.put_item(Item=item)
+        # ConditionExpression: same-day suffix collision (~1-in-1.68M) fails loudly instead of overwriting.
+        reports_tbl.put_item(Item=item, ConditionExpression='attribute_not_exists(id)')
     except ClientError:
         logger.exception("DynamoDB put_item failed for case %s", case_id)
         return respond(500, {'error': 'storage unavailable'}, rate_headers)
