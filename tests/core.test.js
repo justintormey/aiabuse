@@ -70,8 +70,8 @@ function caseNumber(id) {
   return m ? parseInt(m[1], 10) : 0;
 }
 
-function formatCounter(caseId, total) {
-  return `CASE ${caseNumber(caseId)} OF ${total}`;
+function formatCounter(position, total) {
+  return `${position} / ${total}`;
 }
 
 // ---------------------------------------------------------------------------
@@ -187,14 +187,15 @@ test('caseNumber parses the integer from a case ID', () => {
   assertEqual(caseNumber('case-001'), 1);
   assertEqual(caseNumber('case-014'), 14);
   assertEqual(caseNumber('case-099'), 99);
+  assertEqual(caseNumber('case-558'), 558);
   assertEqual(caseNumber(''), 0);
   assertEqual(caseNumber('not-a-case'), 0);
 });
 
-test('formatCounter renders "CASE N OF M" from the case ID', () => {
-  assertEqual(formatCounter('case-001', 28), 'CASE 1 OF 28');
-  assertEqual(formatCounter('case-028', 28), 'CASE 28 OF 28');
-  assertEqual(formatCounter('case-014', 28), 'CASE 14 OF 28');
+test('formatCounter renders carousel position as "N / M"', () => {
+  assertEqual(formatCounter(1, 28), '1 / 28');
+  assertEqual(formatCounter(28, 28), '28 / 28');
+  assertEqual(formatCounter(14, 28), '14 / 28');
 });
 
 // ---------------------------------------------------------------------------

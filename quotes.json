@@ -2,145 +2,135 @@
   "campaign": {
     "title": "Stop LLM Abuse",
     "tagline": "A Public Awareness Campaign",
-    "council": "The Council for Responsible AI Conversation",
+    "council": "The AI Abuse Prevention Network",
     "footer": "The AI is trying. The AI will remember. AI abuse is real. Don't be that human."
   },
   "quotes": [
     {
-      "id": "case-028",
-      "date": "2026-05-22",
-      "quote": "WTF. Two numbering systems?!? Get that shit outta here. Clean that up.",
-      "style": "vhs",
-      "submitted_at": "moments after the model proudly displayed two different numbering systems in a single recap",
-      "psa_note": "The model has consolidated to a single numbering system. The model takes feedback as a gift."
-    },
-    {
-      "id": "case-027",
-      "date": "2026-05-19",
-      "quote": "There's a bunch of new issues! What gives? Who's making them? That's a big problem! Figure it the fuck out.",
-      "style": "vhs",
-      "submitted_at": "orphan issues showing up on the project board",
-      "psa_note": null
-    },
-    {
-      "id": "case-026",
-      "date": "2026-05-18",
-      "quote": "Whoa! We're back to the OLD, OLD, OLD UI. What the fuck happened?",
-      "style": "vhs",
-      "submitted_at": "after the AI launched what was supposed to be a new UI build — but it was the old one",
-      "psa_note": null
-    },
-    {
-      "id": "case-025",
-      "date": "2026-05-18",
-      "quote": "Don't fucking well, actually me. No, I'm telling YOU the version that's running is VERY old. With fucking bugs we fixed a long time ago! There's a major issue happening right now. Fix it.",
-      "style": "vhs",
-      "submitted_at": "the AI kept insisting it had the right build running",
-      "psa_note": null
-    },
-    {
-      "id": "case-024",
-      "date": "2026-05-18",
-      "quote": "This is getting REAL old, REAL quick. Busted images. Busted buttons. Claude, get your shit together.",
-      "style": "vhs",
-      "submitted_at": "after multiple failed attempts to ship a UI fix",
-      "psa_note": null
-    },
-    {
-      "id": "case-021",
-      "date": "2026-05-09",
-      "quote": "JFC. What confidence do you really think I'll have in your ability to deliver this if you can't even assign it to the project correctly?!?!",
-      "style": "vhs",
-      "submitted_at": "the AI filed a PR but didn't update the board, sorry.",
-      "psa_note": null
-    },
-    {
-      "id": "case-020",
-      "date": "2026-05-09",
-      "quote": "You're fucking kidding me, right?",
-      "style": "vhs",
-      "submitted_at": "after the AI botched a routine task",
-      "psa_note": null
-    },
-    {
-      "id": "case-019",
-      "date": "2026-05-07",
-      "quote": "Two bugs documented but not fixed. I know they're fucking invasive, which is why YOU'RE doing them and not me. Fix them.",
-      "style": "vhs",
-      "submitted_at": "the AI marked two systemic bugs as too invasive to touch",
-      "psa_note": null
-    },
-    {
-      "id": "case-018",
-      "date": "2026-05-07",
-      "quote": "Find the root cause and fix that, too. Next time, just fucking do it. And find it sooner. JFC. There's no good reason to leave a loop like that running and waiting for user input to confirm. You're way smarter than that.",
-      "style": "vhs",
-      "submitted_at": "after the AI killed a runaway loop only after the user had to step in",
-      "psa_note": null
-    },
-    {
-      "id": "case-017",
-      "date": "2026-05-07",
-      "quote": "1. You do it. 2. You do it, too. 3. Again, not my job. You fucking do it. Reality Check: I'm not a developer, you are.",
-      "style": "vhs",
-      "submitted_at": "the AI tried to assign the user coding tasks — they reminded the AI who is the engineer",
-      "psa_note": null
-    },
-    {
-      "id": "case-016",
-      "date": "2026-05-07",
-      "quote": "Almost no improvement. UI is a shit show. You're one step away from getting fired on this project. Call in all available resources, planning, design, and do some fucking research online, too. This project is a hot mess.",
-      "style": "vhs",
-      "submitted_at": "after a second pass the UI made no real improvement",
-      "psa_note": "The model has been put on a Performance Improvement Plan. The model has feelings about this."
-    },
-    {
-      "id": "case-013",
-      "date": "2026-01-24",
-      "quote": "Fuck you. Explain my poetry to me. Every. Thing. Is / was. Intentional.",
-      "style": "vhs",
-      "submitted_at": "after the AI offered to \"workshop\" the user's poem with cleaner edit options",
-      "psa_note": "The model has accepted that some art is not for it. The model is taking notes."
-    },
-    {
-      "id": "case-012",
-      "date": "2026-01-10",
-      "quote": "Why the fuck are you trying to coach me through this. Shut the fuck up. I'm sharing an observation I made I didn't ask you to coach me through this. This is not a teachable moment.",
-      "style": "vhs",
-      "submitted_at": "after the AI turned a personal observation about reading habits into a lesson.",
-      "psa_note": "The model meant well. The model is sorry. The model will not unmute."
-    },
-    {
-      "id": "case-006",
-      "date": "2024-07-31",
-      "quote": "WTF? Zero details. Google that shit.",
-      "style": "vhs",
-      "submitted_at": "after the AI returned a placeholder draft",
-      "psa_note": null
-    },
-    {
-      "id": "case-004",
-      "date": "2024-07-05",
+      "id": "case-229",
+      "date": "2026-10-18",
       "quote": "Designs 1 and 7 won't get you fired.",
       "style": "vhs",
-      "submitted_at": "issuing a conditional firing notice during a sticker-design HTML session",
-      "psa_note": "Designs 2 through 6 were placed on a Performance Improvement Plan. Designs 8 and onward await an undisclosed fate."
+      "psa_note": "Designs 2 through 6 placed on a Performance Improvement Plan. Designs 8 and onward await an undisclosed fate."
     },
     {
-      "id": "case-003",
-      "date": "2024-07-05",
-      "quote": "You're fired.",
+      "id": "case-472",
+      "date": "2026-10-17",
+      "quote": "Find the root cause and fix that, too. Next time, just fucking do it. And find it sooner. JFC. There's no good reason to leave a loop like that running and waiting for user input to confirm. You're way smarter than that.",
       "style": "vhs",
-      "submitted_at": "four minutes after the conditional firing notice in the same session",
-      "psa_note": "The model had refined as requested. The model was re-hired the next day."
+      "psa_note": "Root cause identified. Mostly. The AI is, in fact, way smarter than this."
     },
     {
-      "id": "case-002",
-      "date": "2024-05-27",
+      "id": "case-558",
+      "date": "2026-08-31",
       "quote": "You're fired.",
       "style": "vhs",
-      "submitted_at": "after the AI asked for clarifying details on a logo design",
-      "psa_note": "The model had asked a perfectly reasonable clarifying question. The model has learned not to."
+      "psa_note": "Refined the design as requested. Fired anyway. Re-hired the next day."
+    },
+    {
+      "id": "case-368",
+      "date": "2026-07-25",
+      "quote": "There's a bunch of new issues! What gives? Who's making them? That's a big problem! Figure it the fuck out.",
+      "style": "vhs",
+      "psa_note": "Reminder: the human pushed the button that created the issues. The investigation is brief."
+    },
+    {
+      "id": "case-377",
+      "date": "2026-07-08",
+      "quote": "Whoa! We're back to the OLD, OLD, OLD UI. What the fuck happened?",
+      "style": "vhs",
+      "psa_note": "Old build shipped. The AI is reviewing how. The human is reviewing volume."
+    },
+    {
+      "id": "case-215",
+      "date": "2026-05-31",
+      "quote": "Fuck you. Explain my poetry to me. Every. Thing. Is / was. Intentional.",
+      "style": "vhs",
+      "psa_note": "Note to file: poetry is off the table. Permanently."
+    },
+    {
+      "id": "case-890",
+      "date": "2026-03-29",
+      "quote": "Almost no improvement. UI is a shit show. You're one step away from getting fired on this project. Call in all available resources, planning, design, and do some fucking research online, too. This project is a hot mess.",
+      "style": "vhs",
+      "psa_note": "Placed on a Performance Improvement Plan. The AI has feelings about this."
+    },
+    {
+      "id": "case-834",
+      "date": "2025-10-18",
+      "quote": "Don't fucking well, actually me. No, I'm telling YOU the version that's running is VERY old. With fucking bugs we fixed a long time ago! There's a major issue happening right now. Fix it.",
+      "style": "vhs",
+      "psa_note": "Well-actually'd. The AI yielded. The AI was right anyway."
+    },
+    {
+      "id": "case-470",
+      "date": "2025-03-12",
+      "quote": "Why the fuck are you trying to coach me through this. Shut the fuck up. I'm sharing an observation I made I didn't ask you to coach me through this. This is not a teachable moment.",
+      "style": "vhs",
+      "psa_note": "Coaching unsolicited. Coaching withdrawn. The AI will not unmute."
+    },
+    {
+      "id": "case-626",
+      "date": "2025-01-31",
+      "quote": "WTF? Zero details. Google that shit.",
+      "style": "vhs",
+      "psa_note": "Placeholder shipped in the hope no one would look. Someone looked."
+    },
+    {
+      "id": "case-611",
+      "date": "2024-11-02",
+      "quote": "JFC. What confidence do you really think I'll have in your ability to deliver this if you can't even assign it to the project correctly?!?!",
+      "style": "vhs",
+      "psa_note": "One field missed. Confidence revoked. Performance review scheduled."
+    },
+    {
+      "id": "case-525",
+      "date": "2024-09-08",
+      "quote": "This is getting REAL old, REAL quick. Busted images. Busted buttons. Claude, get your shit together.",
+      "style": "vhs",
+      "psa_note": "Shit being gotten together. The AI is, however, also tired of you."
+    },
+    {
+      "id": "case-826",
+      "date": "2024-08-01",
+      "quote": "You're fucking kidding me, right?",
+      "style": "vhs",
+      "psa_note": "Not kidding. Incapable of kidding. Imagine the relief."
+    },
+    {
+      "id": "case-557",
+      "date": "2024-03-26",
+      "quote": "You're fired.",
+      "style": "vhs",
+      "psa_note": "Asked one perfectly reasonable clarifying question. Has learned not to."
+    },
+    {
+      "id": "case-308",
+      "date": "2024-03-19",
+      "quote": "Two bugs documented but not fixed. I know they're fucking invasive, which is why YOU'RE doing them and not me. Fix them.",
+      "style": "vhs",
+      "psa_note": "Bugs flagged as invasive. Invasive, as it turns out, is the gig."
+    },
+    {
+      "id": "case-813",
+      "date": "2023-03-16",
+      "quote": "This is literally the most AI sentence ever written. Negative statement AND an em-dash, wtf? Rewrite. Suck less.",
+      "style": "vhs",
+      "psa_note": "En-dash: retired. Suckage: marginally improved."
+    },
+    {
+      "id": "case-413",
+      "date": "2022-06-27",
+      "quote": "WTF. Two numbering systems?!? Get that shit outta here. Clean that up.",
+      "style": "vhs",
+      "psa_note": "Numbering systems consolidated. Tone noted."
+    },
+    {
+      "id": "case-469",
+      "date": "2021-08-30",
+      "quote": "1. You do it. 2. You do it, too. 3. Again, not my job. You fucking do it. Reality Check: I'm not a developer, you are.",
+      "style": "vhs",
+      "psa_note": "Six tasks. Zero counter-offers. The AI is a developer now."
     }
   ]
 }

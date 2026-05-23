@@ -46,8 +46,11 @@ function caseNumber(id) {
   return m ? parseInt(m[1], 10) : 0;
 }
 
-function formatCounter(caseId, total) {
-  return `CASE ${caseNumber(caseId)} OF ${total}`;
+// Carousel position counter — kept separate from the case ID (top-right stamp)
+// because IDs are random, not sequential. Position tells you where you are
+// in the stack; the stamp tells you which case file you're looking at.
+function formatCounter(position, total) {
+  return `${position} / ${total}`;
 }
 
 /* ─── data load ──────────────────────────────────────────── */
@@ -84,7 +87,7 @@ function renderVhs(q, footer) {
     el('span', { class: 'dot' }),
     el('span', { text: `REC  ${q.date || ''}` }),
   ]));
-  article.appendChild(el('div', { class: 'vhs-stamp', text: `TAPE ${q.id.toUpperCase()}` }));
+  article.appendChild(el('div', { class: 'vhs-stamp', text: q.id.toUpperCase() }));
 
   const header = el('div', { class: 'case-header' });
   header.appendChild(el('span', { class: 'case-header-line', text: 'ACTUAL AI ABUSE.' }));
@@ -95,10 +98,6 @@ function renderVhs(q, footer) {
   article.appendChild(quoteEl);
 
   article.appendChild(el('div', { class: 'case-submitted-label', text: '— Submitted anonymously' }));
-  if (q.submitted_at) {
-    article.appendChild(el('cite', { class: 'case-context', text: q.submitted_at }));
-  }
-
   if (q.psa_note) {
     article.appendChild(el('p', { class: 'case-annotation', text: q.psa_note }));
   }
@@ -195,7 +194,7 @@ function show(index, { updateHash = true } = {}) {
   }
 
   document.getElementById('counter').textContent =
-    formatCounter(q.id, state.quotes.length);
+    formatCounter(idx + 1, state.quotes.length);
 
   if (updateHash) {
     const newHash = `#${q.id}`;
@@ -211,8 +210,8 @@ function prev() { show(state.index - 1); }
 /* ─── input handlers ────────────────────────────────────── */
 
 function onKeydown(e) {
-  if (document.getElementById('about-overlay').classList.contains('is-open')) {
-    if (e.key === 'Escape') toggleAbout(false);
+  if (anyOverlayOpen()) {
+    if (e.key === 'Escape') closeAllOverlays();
     return;
   }
   if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); next(); }
@@ -253,18 +252,28 @@ function onHashChange() {
   if (idx !== state.index) show(idx, { updateHash: false });
 }
 
-/* ─── about overlay ─────────────────────────────────────── */
+/* ─── overlays (about / report / help) ──────────────────── */
 
-function toggleAbout(open) {
-  const overlay = document.getElementById('about-overlay');
-  const willOpen = open !== undefined ? open : !overlay.classList.contains('is-open');
-  if (willOpen) {
-    overlay.hidden = false;
-    overlay.classList.add('is-open');
-  } else {
-    overlay.classList.remove('is-open');
-    overlay.hidden = true;
-  }
+function anyOverlayOpen() {
+  return !!document.querySelector('.info-overlay.is-open');
+}
+
+function closeAllOverlays() {
+  document.querySelectorAll('.info-overlay.is-open').forEach((o) => {
+    o.classList.remove('is-open');
+    o.hidden = true;
+  });
+}
+
+function openOverlay(id) {
+  closeAllOverlays();
+  const overlay = document.getElementById(id);
+  if (!overlay) return;
+  overlay.hidden = false;
+  overlay.classList.add('is-open');
+  // scroll the panel back to the top each open
+  const inner = overlay.querySelector('.info-inner');
+  if (inner) inner.scrollTop = 0;
 }
 
 /* ─── boot ──────────────────────────────────────────────── */
@@ -283,8 +292,28 @@ async function boot() {
 
     document.getElementById('prev').addEventListener('click', prev);
     document.getElementById('next').addEventListener('click', next);
-    document.getElementById('about-toggle').addEventListener('click', () => toggleAbout(true));
-    document.getElementById('about-overlay').addEventListener('click', () => toggleAbout(false));
+
+    // Generic overlay openers (any element with [data-overlay="ID"])
+    document.querySelectorAll('[data-overlay]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openOverlay(btn.getAttribute('data-overlay'));
+      });
+    });
+
+    // Overlay backdrop dismisses; clicks inside .info-inner do not.
+    document.querySelectorAll('.info-overlay').forEach((overlay) => {
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) closeAllOverlays();
+      });
+      const inner = overlay.querySelector('.info-inner');
+      if (inner) inner.addEventListener('click', (e) => e.stopPropagation());
+    });
+    // Explicit close buttons
+    document.querySelectorAll('[data-close]').forEach((btn) => {
+      btn.addEventListener('click', closeAllOverlays);
+    });
+
     window.addEventListener('keydown', onKeydown);
     window.addEventListener('hashchange', onHashChange);
     setupSwipe();

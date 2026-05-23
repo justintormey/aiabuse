@@ -190,3 +190,34 @@ body.style-vhs .vhs-stamp {
 }
 
 body.style-vhs .chrome { color: #f4f4f4; }
+
+/* ─── small viewport adjustments ──────────────────────────── */
+@media (max-width: 720px), (max-height: 600px) {
+  body.style-vhs .vhs-rec,
+  body.style-vhs .vhs-stamp {
+    font-size: 0.65rem;
+    top: 0.5rem;
+  }
+  body.style-vhs .vhs-rec { left: 0.5rem; }
+  body.style-vhs .vhs-stamp { right: 0.5rem; }
+  body.style-vhs .vhs-rec .dot { width: 7px; height: 7px; }
+  body.style-vhs .case-header {
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    margin-bottom: 1.25rem;
+  }
+  body.style-vhs .case-header-line::before,
+  body.style-vhs .case-header-line::after { content: ""; }  /* drop the ▓▒░ wraps on narrow screens to save room */
+  body.style-vhs .case-submitted-label {
+    letter-spacing: 0.12em;
+    font-size: 0.65rem;
+  }
+  body.style-vhs .case-annotation {
+    font-size: 0.85rem;
+    letter-spacing: 0;
+  }
+  body.style-vhs .case-footer-text {
+    letter-spacing: 0.08em;
+    font-size: 0.7rem;
+  }
+}
