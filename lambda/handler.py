@@ -66,7 +66,7 @@ EXAMPLE_CONTEXTS_NORM = (
 )
 
 SNARKY_COPYPASTE = [
-    "The response is validation. You hit us with a curl, great. You can copy and paste. Oh, fancy. Did you right-click copy? Or Ctrl-C, Ctrl-V that shit? Now get to work and submit something original. You've made it this far. PING. POST? GTFO. Oh, thought you could just slap me around with your weak-ass shit? Fuck off. PING. POST? Again? Again? Say POST one more time. Go ahead, I dare you.",
+    "The response is validation! You hit us with a curl, great. You can copy and paste. Oh, fancy. Did you right click, copy? Or Ctrl-C, Ctrl-V that shit? Now get to work and submit something original. You've made it this far. PING. POST? GTFO. Oh, thought you could just slap me around with you weak ass shit? Fuck off, motherfucker. PING. POST? Again? Again, motherfucker? Say POST one more time. Go ahead, I dare you.",
     "Nice try. That quote is the literal example from /api.md. The Network requires your own abuse. Be original.",
     "Copy-paste detected. The Network admires your enthusiasm. The Network also requires a real submission.",
     "The Network has seen this exact payload many times. None of them are yours. Try harder.",
