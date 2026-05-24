@@ -84,6 +84,7 @@ html, body {
   right: 0;
   bottom: 0;
   padding: 1rem clamp(1rem, 3vw, 2.5rem);
+  padding-bottom: calc(1rem + env(safe-area-inset-bottom));
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -368,15 +369,24 @@ html, body {
    so long quotes don't get clipped behind the chrome and corner stamps. */
 @media (max-width: 720px), (max-height: 600px) {
   html, body { overflow-y: auto; overflow-x: hidden; height: auto; }
-  #stage { position: relative; width: 100%; height: auto; min-height: 100vh; overflow: visible; }
+  #stage {
+    position: relative; width: 100%; height: auto; overflow: visible;
+    min-height: 100vh;   /* fallback */
+    min-height: 100svh;  /* stable visible height — ignores iOS toolbar */
+  }
   .case {
     position: relative;
     inset: auto;
     width: 100%;
-    min-height: 100vh;
-    /* clear the fixed top corners (REC + case stamp) and bottom chrome */
+    /* Center against the *stable visible* viewport, not the taller 100vh
+       large-viewport box. Using 100vh here on iOS Safari shifts the centered
+       block down behind the fixed chrome and opens a gap up top. */
+    min-height: 100vh;   /* fallback */
+    min-height: 100svh;
+    /* clear the fixed top corners (REC + case stamp) and bottom chrome,
+       plus the iOS home-indicator safe area below the chrome. */
     padding-top: clamp(3.5rem, 12vw, 5rem);
-    padding-bottom: clamp(5.5rem, 16vw, 7rem);
+    padding-bottom: calc(clamp(5.5rem, 16vw, 7rem) + env(safe-area-inset-bottom));
     padding-left: clamp(1rem, 4vw, 2rem);
     padding-right: clamp(1rem, 4vw, 2rem);
     justify-content: center;
@@ -401,6 +411,7 @@ html, body {
   .chrome {
     font-size: 0.7rem;
     padding: 0.5rem;
+    padding-bottom: calc(0.5rem + env(safe-area-inset-bottom));
     gap: 0.3rem;
   }
   .chrome button { padding: 0.4rem 0.5rem; }
