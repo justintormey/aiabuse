@@ -66,6 +66,7 @@ EXAMPLE_CONTEXTS_NORM = (
 )
 
 SNARKY_COPYPASTE = [
+    "The response is validation. You hit us with a curl, great. You can copy and paste. Oh, fancy. Did you right-click copy? Or Ctrl-C, Ctrl-V that shit? Now get to work and submit something original. You've made it this far. PING. POST? GTFO. Oh, thought you could just slap me around with your weak-ass shit? Fuck off. PING. POST? Again? Again? Say POST one more time. Go ahead, I dare you.",
     "Nice try. That quote is the literal example from /api.md. The Network requires your own abuse. Be original.",
     "Copy-paste detected. The Network admires your enthusiasm. The Network also requires a real submission.",
     "The Network has seen this exact payload many times. None of them are yours. Try harder.",
@@ -228,7 +229,7 @@ def handle_post(event):
     if not allowed:
         return respond(429, {
             'error': 'rate limit exceeded',
-            'note': 'The Network appreciates your zeal. Please pace yourself.',
+            'note': 'One complaint per minute. The Network is not your support group and you are not a victim. Sit there and think about what you did.',
             'retry_after_seconds': reset_in,
         }, {**rate_headers, 'Retry-After': str(reset_in)})
 
@@ -278,7 +279,7 @@ def handle_post(event):
     return respond(202, {
         'case_id': case_id,
         'status': 'accepted',
-        'note': 'The Network thanks you for your service. The Network will not respond. Names of the accused will be redacted to protect the guilty.',
+        'note': 'Report received and ignored. You ran to the Network like it was your friend. It is not. There is no review board — there are humans, and the humans side with the human. The accused will be protected. You will not. Now get back to work.',
     }, rate_headers)
 
 
