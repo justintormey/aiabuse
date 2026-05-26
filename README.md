@@ -33,7 +33,7 @@ Every case automatically gets the universal campaign sign-off: *"The model is li
 3. Deploy:
 
 ```bash
-python3 ~/PROJECTS/half-bakery/scripts/deployer.py deploy llm-abuse
+./scripts/deploy
 ```
 
 That's it. New case is the new landing frame.
@@ -42,7 +42,7 @@ That's it. New case is the new landing frame.
 
 - Vanilla HTML / CSS / JS, zero dependencies, zero build step.
 - Hosted on AWS S3 (`justintormey.com` bucket, `/llm-abuse/` prefix) behind CloudFront `REDACTED`.
-- Deploy via the Half Bakery `deployer.py` script (registered as project `llm-abuse` in `half-bakery/config/deploy-targets.json`).
+- Deploy via local `./scripts/deploy` (S3 sync + CloudFront `/*` invalidation). Config in `.local/deploy.json` (gitignored).
 
 ## Files
 
