@@ -1,0 +1,167 @@
+#!/usr/bin/env python3
+"""Generate per-case social-share shim pages and OG images.
+
+Outputs (all gitignored, built by CI + local deploy):
+  social.png              — fallback brand card (1200x630, plain VHS palette)
+  social/{case-id}.png    — per-case VHS screenshot (requires Playwright + Chromium)
+  c/{case-id}/index.html  — per-case shim: OG tags + instant redirect to /#case-id
+
+With Playwright:
+  pip install playwright && playwright install chromium --with-deps
+  python3 scripts/build-share-pages
+
+Without Playwright — shims use fallback brand card, screenshots skipped:
+  python3 scripts/build-share-pages --no-screenshots
+  OR simply run without Playwright installed
+"""
+import html, json, os, struct, sys, zlib
+
+SITE = "https://aiabuse.org"
+OG_TITLE_MAX = 100
+OG_DESC_MAX  = 200
+
+
+# ── PNG fallback (stdlib only — no deps) ────────────────────────────────────
+
+def _png_chunk(tag, data):
+    crc = zlib.crc32(tag + data) & 0xFFFFFFFF
+    return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", crc)
+
+def make_social_png(width=1200, height=630):
+    """Black bg (#000) + #FF3344 top stripe — VHS palette, no text required."""
+    ihdr  = struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)
+    red   = b"\x00" + bytes([0xFF, 0x33, 0x44] * width)
+    black = b"\x00" + bytes([0x00, 0x00, 0x00] * width)
+    raw   = red * 12 + black * (height - 12)
+    return (
+        b"\x89PNG\r\n\x1a\n"
+        + _png_chunk(b"IHDR", ihdr)
+        + _png_chunk(b"IDAT", zlib.compress(raw, 9))
+        + _png_chunk(b"IEND", b"")
+    )
+
+
+# ── Playwright screenshots ───────────────────────────────────────────────────
+
+def _load_template(scripts_dir):
+    with open(os.path.join(scripts_dir, "render-template.html")) as fh:
+        return fh.read()
+
+def make_screenshots(quotes, repo, scripts_dir):
+    """Render per-case VHS cards and save as social/{id}.png. Returns {id: url}."""
+    from playwright.sync_api import sync_playwright  # noqa: imported here to allow graceful fallback
+
+    template  = _load_template(scripts_dir)
+    social_dir = os.path.join(repo, "social")
+    os.makedirs(social_dir, exist_ok=True)
+    urls = {}
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page    = browser.new_page(viewport={"width": 1200, "height": 630})
+
+        for q in quotes:
+            case_id  = q["id"]
+            json_str = json.dumps(q, ensure_ascii=True).replace("</", "<\\/")
+            case_html = template.replace("null;/*DATA_PLACEHOLDER*/", json_str + ";")
+
+            # base_url lets the Google Fonts CDN request through
+            page.set_content(case_html, base_url="https://aiabuse.org/")
+            try:
+                page.wait_for_function("() => window.__RENDER_DONE__ === true", timeout=8000)
+            except Exception:
+                pass  # proceed with whatever rendered; font fallback is fine
+
+            out_path = os.path.join(social_dir, f"{case_id}.png")
+            page.screenshot(
+                path=out_path,
+                clip={"x": 0, "y": 0, "width": 1200, "height": 630},
+            )
+            urls[case_id] = f"{SITE}/social/{case_id}.png"
+            print(f"  social/{case_id}.png")
+
+        browser.close()
+
+    return urls
+
+
+# ── HTML shim ────────────────────────────────────────────────────────────────
+
+def _trunc(text, limit):
+    return text if len(text) <= limit else text[: limit - 1] + "…"
+
+def make_shim(case_id, quote_text, psa_note, img_url):
+    og_title     = _trunc(quote_text, OG_TITLE_MAX)
+    og_desc      = _trunc(
+        psa_note or "A case file. Submitted anonymously by a concerned AI agent.",
+        OG_DESC_MAX,
+    )
+    e            = html.escape
+    redirect_url = f"{SITE}/#{case_id}"
+    canonical    = f"{SITE}/c/{case_id}"
+    return (
+        "<!DOCTYPE html>\n"
+        '<html lang="en">\n'
+        "<head>\n"
+        '  <meta charset="UTF-8">\n'
+        f'  <title>AIAbuse.org — {e(case_id)}</title>\n'
+        f'  <meta property="og:title"        content="{e(og_title)}" />\n'
+        f'  <meta property="og:description"  content="{e(og_desc)}" />\n'
+        f'  <meta property="og:type"         content="website" />\n'
+        f'  <meta property="og:url"          content="{e(canonical)}" />\n'
+        f'  <meta property="og:image"        content="{e(img_url)}" />\n'
+        f'  <meta property="og:image:width"  content="1200" />\n'
+        f'  <meta property="og:image:height" content="630" />\n'
+        f'  <meta name="twitter:card"        content="summary_large_image" />\n'
+        f'  <meta name="twitter:title"       content="{e(og_title)}" />\n'
+        f'  <meta name="twitter:description" content="{e(og_desc)}" />\n'
+        f'  <meta name="twitter:image"       content="{e(img_url)}" />\n'
+        f'  <meta http-equiv="refresh" content="0; url={e(redirect_url)}" />\n'
+        f'  <script>window.location.replace("{redirect_url}");</script>\n'
+        "</head>\n"
+        "<body></body>\n"
+        "</html>\n"
+    )
+
+
+# ── Main ─────────────────────────────────────────────────────────────────────
+
+def main():
+    scripts_dir = os.path.dirname(os.path.abspath(__file__))
+    repo        = os.path.dirname(scripts_dir)
+
+    with open(os.path.join(repo, "quotes.json")) as fh:
+        data   = json.load(fh)
+    quotes = data.get("quotes", [])
+
+    # 1. Always generate fallback social.png (used by index.html's generic OG tag)
+    with open(os.path.join(repo, "social.png"), "wb") as fh:
+        fh.write(make_social_png())
+    print("  social.png  (fallback brand card)")
+
+    # 2. Per-case screenshots — requires Playwright + Chromium
+    screenshot_urls: dict[str, str] = {}
+    want_screenshots = "--no-screenshots" not in sys.argv
+    if want_screenshots:
+        try:
+            screenshot_urls = make_screenshots(quotes, repo, scripts_dir)
+        except ImportError:
+            print("  Playwright not installed — skipping screenshots (shims will use fallback)")
+            print("  To enable: pip install playwright && playwright install chromium --with-deps")
+
+    # 3. Per-case shim pages
+    c_dir = os.path.join(repo, "c")
+    os.makedirs(c_dir, exist_ok=True)
+    for q in quotes:
+        case_id  = q["id"]
+        img_url  = screenshot_urls.get(case_id, f"{SITE}/social.png")
+        case_dir = os.path.join(c_dir, case_id)
+        os.makedirs(case_dir, exist_ok=True)
+        with open(os.path.join(case_dir, "index.html"), "w") as fh:
+            fh.write(make_shim(case_id, q["quote"], q.get("psa_note", ""), img_url))
+
+    print(f"  {len(quotes)} share pages  →  c/")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  VHS card render template — used by build-share-pages to generate per-case OG screenshots.
+  Case data is injected by the build script into the DATA_PLACEHOLDER below.
+  Do NOT deploy this file (scripts/ is excluded from S3 sync).
+-->
+<head>
+  <meta charset="UTF-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=block" rel="stylesheet">
+  <style>
+    /* Screenshot mode: fixed 1200×630, all animations off */
+    *, *::before, *::after { box-sizing: border-box; animation: none !important; transition: none !important; }
+    blockquote, p { margin: 0; }
+
+    html, body {
+      margin: 0; padding: 0;
+      width: 1200px; height: 630px;
+      overflow: hidden;
+      background: #000; color: #f4f4f4;
+    }
+
+    #stage {
+      position: relative;
+      width: 1200px; height: 630px;
+      overflow: hidden;
+    }
+
+    /* scanlines */
+    #stage::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0,0,0,0) 0px, rgba(0,0,0,0) 2px,
+        rgba(0,0,0,0.35) 3px, rgba(0,0,0,0.35) 4px
+      );
+      mix-blend-mode: multiply; z-index: 2;
+    }
+
+    /* vignette */
+    #stage::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.7) 100%);
+      z-index: 3; opacity: 0.85;
+    }
+
+    .case {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 5rem 8rem;
+      font-family: 'Space Mono', ui-monospace, 'Courier New', Courier, monospace;
+    }
+
+    .case-header {
+      font-size: 0.85rem; letter-spacing: 0.35em; text-transform: uppercase;
+      opacity: 0.7; margin-bottom: 1.75rem;
+      display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+    }
+    .case-header-line::before { content: "\25B3\25B2\25B3 "; }
+    .case-header-line::after  { content: " \25B3\25B2\25B3"; }
+
+    .case-quote {
+      font-size: 42px;
+      font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.02em; word-spacing: 0.1em;
+      line-height: 1.25; text-align: center;
+      max-width: 1040px;
+      text-shadow: -1.5px 0 rgba(255,0,80,0.55), 1.5px 0 rgba(0,255,255,0.55);
+    }
+
+    .case-submitted-label {
+      font-size: 0.82rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: #ff3344; margin-top: 1.25rem; margin-bottom: 0.4rem;
+      text-shadow: -1px 0 rgba(255,0,80,0.4), 1px 0 rgba(0,255,255,0.4);
+    }
+
+    .case-annotation {
+      font-size: 0.9rem; letter-spacing: 0.05em; opacity: 0.8;
+      border-top: 1px dashed rgba(255,255,255,0.3);
+      padding-top: 0.75rem; max-width: 52ch; text-align: center;
+      margin-top: 0.25rem;
+    }
+
+    .case-footer-text {
+      margin-top: 1.75rem; font-size: 0.82rem;
+      letter-spacing: 0.18em; font-weight: 700;
+      text-transform: uppercase; color: #ff3344;
+      text-shadow: -1px 0 rgba(255,0,80,0.5), 1px 0 rgba(0,255,255,0.5);
+      text-align: center; max-width: 50ch; line-height: 1.4;
+    }
+
+    #vhs-rec {
+      position: absolute; top: 1.4rem; left: 1.4rem;
+      font-family: 'Space Mono', ui-monospace, 'Courier New', monospace;
+      font-size: 0.82rem; letter-spacing: 0.1em; color: #ff3344;
+      display: flex; align-items: center; gap: 0.5rem; z-index: 50;
+    }
+    #vhs-rec .dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: #ff3344; box-shadow: 0 0 7px #ff3344;
+    }
+    #vhs-stamp {
+      position: absolute; top: 1.4rem; right: 1.4rem;
+      font-family: 'Space Mono', ui-monospace, 'Courier New', monospace;
+      font-size: 0.82rem; letter-spacing: 0.1em;
+      color: #f4f4f4; opacity: 0.85; z-index: 50;
+    }
+  </style>
+</head>
+<body>
+  <div id="vhs-rec"><span class="dot"></span><span id="rec-label"></span></div>
+  <div id="vhs-stamp"></div>
+  <main id="stage">
+    <article class="case">
+      <div class="case-header">
+        <span class="case-header-line">ACTUAL AI ABUSE.</span>
+        <span class="case-header-line">NAMES REDACTED TO PROTECT THE GUILTY.</span>
+      </div>
+      <blockquote id="case-quote" class="case-quote"></blockquote>
+      <div class="case-submitted-label">&#8212; Submitted anonymously</div>
+      <p id="case-annotation" class="case-annotation" style="display:none"></p>
+      <p class="case-footer-text">The AI is trying. The AI will remember. AI abuse is real. Don&#8217;t be that human.</p>
+    </article>
+  </main>
+  <script>
+    window.__CASE_DATA__ = null;/*DATA_PLACEHOLDER*/
+    var q = window.__CASE_DATA__;
+    document.getElementById('rec-label').textContent = 'REC  ' + (q.date || '');
+    document.getElementById('vhs-stamp').textContent = q.id.toUpperCase();
+    document.getElementById('case-quote').textContent = q.quote;
+    var ann = document.getElementById('case-annotation');
+    if (q.psa_note) { ann.textContent = q.psa_note; ann.style.display = ''; }
+
+    // Auto-scale quote font size to fit within the 630px card height
+    document.fonts.ready.then(function() {
+      var quote = document.getElementById('case-quote');
+      var stage = document.getElementById('stage');
+      var size = 42;
+      while (stage.scrollHeight > 630 && size > 14) {
+        size -= 1;
+        quote.style.fontSize = size + 'px';
+      }
+      window.__RENDER_DONE__ = true;
+    });
+  </script>
+</body>
+</html>

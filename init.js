@@ -30,6 +30,18 @@ function parseHashId(hash) {
   return stripped || null;
 }
 
+function parseCasePath(pathname) {
+  if (typeof pathname !== 'string') return null;
+  const m = pathname.match(/^\/c\/(case-[a-z0-9-]+)$/);
+  return m ? m[1] : null;
+}
+
+// Prefer path format (/c/case-xxx) so the address bar URL carries OG metadata.
+// Falls back to hash (#case-xxx) for legacy bookmarks and direct hash navigation.
+function getStartId() {
+  return parseCasePath(window.location.pathname) || parseHashId(window.location.hash);
+}
+
 function findCaseIndex(quotes, id) {
   if (!id) return 0;
   const i = quotes.findIndex(q => q.id === id);
@@ -193,9 +205,9 @@ function show(index, { updateHash = true } = {}) {
     formatCounter(idx + 1, state.quotes.length);
 
   if (updateHash) {
-    const newHash = `#${q.id}`;
-    if (window.location.hash !== newHash) {
-      history.replaceState(null, '', newHash);
+    const newPath = `/c/${q.id}`;
+    if (window.location.pathname !== newPath) {
+      history.replaceState(null, '', newPath);
     }
   }
 }
@@ -314,7 +326,7 @@ async function boot() {
     window.addEventListener('hashchange', onHashChange);
     setupSwipe();
 
-    const id = parseHashId(window.location.hash);
+    const id = getStartId();
     const startIdx = findCaseIndex(state.quotes, id);
     show(startIdx);
   } catch (err) {
@@ -326,7 +338,7 @@ async function boot() {
 
 if (typeof window !== 'undefined') {
   window.__llmAbuse = {
-    validateQuote, parseHashId, findCaseIndex, clampIndex,
+    validateQuote, parseHashId, parseCasePath, findCaseIndex, clampIndex,
     formatCounter,
     VALID_STYLES,
   };
