@@ -66,7 +66,7 @@ def make_screenshots(quotes, repo, scripts_dir):
             case_html = template.replace("null;/*DATA_PLACEHOLDER*/", json_str + ";")
 
             # base_url lets the Google Fonts CDN request through
-            page.set_content(case_html, base_url="https://aiabuse.org/")
+            page.set_content(case_html)
             try:
                 page.wait_for_function("() => window.__RENDER_DONE__ === true", timeout=8000)
             except Exception:
