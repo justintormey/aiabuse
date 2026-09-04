@@ -2,6 +2,10 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-09-04
+
+- Fixed the homepage's default social-share card (`social.png`, used by `og:image`/`twitter:image` on every unfurl of `aiabuse.org` with no `#case-id`). It was shipping as a bare stdlib-generated black rectangle with a thin red stripe — no title, no branding — because `build-share-pages` only ever wrote it via `make_social_png()`, a dependency-free fallback meant for when Playwright is unavailable. Per-case cards (`/c/{id}/`) already got a fully branded Playwright-rendered VHS card; the homepage never did. `make_screenshots()` now also renders the homepage card through the same `render-template.html` (new `is_homepage` mode, reusing the site's existing "A Public Awareness Campaign. Tonight, on a very special episode of the internet." copy), overwriting the stdlib PNG. The bare fallback still ships only if Playwright import fails.
+
 ## [1.0.0] - 2026-08-18
 
 SemVer baseline established.

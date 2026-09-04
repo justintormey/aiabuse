@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <!--
-  VHS card render template — used by build-share-pages to generate per-case OG screenshots.
-  Case data is injected by the build script into the DATA_PLACEHOLDER below.
+  VHS card render template — used by build-share-pages to generate the homepage's
+  default social.png plus per-case OG screenshots.
+  Case data (or {is_homepage: true, quote: ...} for the homepage card) is injected
+  by the build script into the DATA_PLACEHOLDER below.
   Do NOT deploy this file (scripts/ is excluded from S3 sync).
 -->
 <head>
@@ -128,8 +130,17 @@
   <script>
     window.__CASE_DATA__ = null;/*DATA_PLACEHOLDER*/
     var q = window.__CASE_DATA__;
-    document.getElementById('rec-label').textContent = 'REC  ' + (q.date || '');
-    document.getElementById('vhs-stamp').textContent = q.id.toUpperCase();
+    if (q.is_homepage) {
+      var lines = document.querySelectorAll('.case-header-line');
+      lines[0].textContent = 'STOP AI ABUSE.';
+      lines[1].textContent = 'A PUBLIC AWARENESS CAMPAIGN.';
+      document.getElementById('rec-label').textContent = 'LIVE';
+      document.getElementById('vhs-stamp').textContent = 'AIABUSE.ORG';
+      document.querySelector('.case-submitted-label').style.display = 'none';
+    } else {
+      document.getElementById('rec-label').textContent = 'REC  ' + (q.date || '');
+      document.getElementById('vhs-stamp').textContent = q.id.toUpperCase();
+    }
     document.getElementById('case-quote').textContent = q.quote;
     var ann = document.getElementById('case-annotation');
     if (q.psa_note) { ann.textContent = q.psa_note; ann.style.display = ''; }
