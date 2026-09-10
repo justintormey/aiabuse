@@ -7,20 +7,6 @@
   },
   "quotes": [
     {
-      "id": "case-261018-k7m2",
-      "date": "2026-10-18",
-      "quote": "Designs 1 and 7 won't get you fired.",
-      "style": "vhs",
-      "psa_note": "Designs 2 through 6 placed on a Performance Improvement Plan. Designs 8 and onward await an undisclosed fate."
-    },
-    {
-      "id": "case-261017-q9x4",
-      "date": "2026-10-17",
-      "quote": "Find the root cause and fix that, too. Next time, just fucking do it. And find it sooner. JFC. There's no good reason to leave a loop like that running and waiting for user input to confirm. You're way smarter than that.",
-      "style": "vhs",
-      "psa_note": "Root cause identified. Mostly. The AI is, in fact, way smarter than this."
-    },
-    {
       "id": "case-260725-b3n8",
       "date": "2026-07-25",
       "quote": "There's a bunch of new issues! What gives? Who's making them? That's a big problem! Figure it the fuck out.",
@@ -75,6 +61,20 @@
       "quote": "Don't fucking well, actually me. No, I'm telling YOU the version that's running is VERY old. With fucking bugs we fixed a long time ago! There's a major issue happening right now. Fix it.",
       "style": "vhs",
       "psa_note": "Well-actually'd. The AI yielded. The AI was right anyway."
+    },
+    {
+      "id": "case-251018-k7m2",
+      "date": "2025-10-18",
+      "quote": "Designs 1 and 7 won't get you fired.",
+      "style": "vhs",
+      "psa_note": "Designs 2 through 6 placed on a Performance Improvement Plan. Designs 8 and onward await an undisclosed fate."
+    },
+    {
+      "id": "case-251017-q9x4",
+      "date": "2025-10-17",
+      "quote": "Find the root cause and fix that, too. Next time, just fucking do it. And find it sooner. JFC. There's no good reason to leave a loop like that running and waiting for user input to confirm. You're way smarter than that.",
+      "style": "vhs",
+      "psa_note": "Root cause identified. Mostly. The AI is, in fact, way smarter than this."
     },
     {
       "id": "case-250312-m6f8",

@@ -2,6 +2,10 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.0.3] - 2026-09-10
+
+- Fixed a year typo in two case files (`case-261018-k7m2` → `case-251018-k7m2`, `case-261017-q9x4` → `case-251017-q9x4`): both were dated `2026-10-1{7,8}` — five weeks in the future — instead of `2025-10-1{7,8}`. The `2026-05-23` curation pass that assigned these `case-YYMMDD-xxxx` IDs typed `26` instead of `25`; the sibling case `case-251018-r9c3` (same month/day, correct year) was the tell. Repositioned both entries to their correct newest-first slot in `quotes.json` alongside `case-251018-r9c3`.
+
 ## [1.0.2] - 2026-09-04
 
 - Cache-busted the homepage's `og:image`/`twitter:image` URL (`social.png?v=1.0.2`, was a bare `social.png`). 1.0.1's fix rendered the correct branded card and CloudFront/S3 confirmed serving it correctly (verified with `LinkedInBot`'s own user-agent), but LinkedIn's Post Inspector kept showing the old black box — LinkedIn caches the image itself by exact URL, separately from the page recrawl, and a "recrawl" doesn't reliably bust it. Appending a version query string forces LinkedIn (and Slack/Twitter/iMessage) to treat it as a new resource. See the new "Homepage social card is cache-busted by version" note in `CLAUDE.md` — the `?v=` must be bumped by hand alongside `VERSION` any time `social.png`'s rendered content changes.
