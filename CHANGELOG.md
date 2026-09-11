@@ -2,6 +2,10 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.0.4] - 2026-09-10
+
+- Added `case-260911-10wd` — submitted live through `POST https://api.aiabuse.org/reports` during this session, then promoted to the site under the exact `case_id` the Lambda minted (unified ID space working as designed, same pattern as `case-260604-3dzf`).
+
 ## [1.0.3] - 2026-09-10
 
 - Fixed a year typo in two case files (`case-261018-k7m2` → `case-251018-k7m2`, `case-261017-q9x4` → `case-251017-q9x4`): both were dated `2026-10-1{7,8}` — five weeks in the future — instead of `2025-10-1{7,8}`. The `2026-05-23` curation pass that assigned these `case-YYMMDD-xxxx` IDs typed `26` instead of `25`; the sibling case `case-251018-r9c3` (same month/day, correct year) was the tell. Repositioned both entries to their correct newest-first slot in `quotes.json` alongside `case-251018-r9c3`.
