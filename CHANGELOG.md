@@ -2,6 +2,10 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.0.5] - 2026-10-17
+
+- Moved the public page's analytics from Plausible to self-hosted GoatCounter (Plausible retired; its history was imported into GoatCounter). `index.html` now loads the two-line GoatCounter snippet (inline `window.goatcounter` path callback, then `https://ugh.8a9s.com/count.js` reporting to `https://ugh.8a9s.com/count`) in place of the Plausible `script.file-downloads.outbound-links.js` tag. Still cookieless and no PII. Outbound-link and file-download auto tracking are no longer collected.
+
 ## [1.0.4] - 2026-09-10
 
 - Added `case-260911-10wd` — submitted live through `POST https://api.aiabuse.org/reports` during this session, then promoted to the site under the exact `case_id` the Lambda minted (unified ID space working as designed, same pattern as `case-260604-3dzf`).
