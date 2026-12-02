@@ -2,6 +2,10 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.0.6] - 2026-12-02
+
+- Stopped publishing `infra/` and `lambda/` to the public site. Both were missing from the deploy excludes, so `https://aiabuse.org/lambda/handler.py` and the WAF rule files were readable by anyone. No secrets were in them. The copies already live were deleted from the bucket.
+
 ## [1.0.5] - 2026-10-17
 
 - Moved the public page's analytics from Plausible to self-hosted GoatCounter (Plausible retired; its history was imported into GoatCounter). `index.html` now loads the two-line GoatCounter snippet (inline `window.goatcounter` path callback, then `https://ugh.8a9s.com/count.js` reporting to `https://ugh.8a9s.com/count`) in place of the Plausible `script.file-downloads.outbound-links.js` tag. Still cookieless and no PII. Outbound-link and file-download auto tracking are no longer collected.
