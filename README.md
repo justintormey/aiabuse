@@ -37,7 +37,7 @@ The newest case is the landing frame.
 - Vanilla HTML / CSS / JS, zero dependencies, zero build step.
 - Static site on AWS S3 behind CloudFront.
 - `POST https://api.aiabuse.org/reports` is a small Python Lambda (`lambda/handler.py`) with DynamoDB behind it. See [`api.md`](api.md).
-- Deploys run from a private repo, so the deploy scripts and infrastructure notes are not in the public one.
+- Deploys and infrastructure notes live in a separate private repo.
 
 ## Files
 
@@ -78,7 +78,7 @@ To add a new dialect (e.g. McGruff mascot), add the style name to `VALID_STYLES`
 
 ## About the commit history
 
-The public repo is a filtered copy of the working repo. Commit dates and authors are the originals. Deploy config and internal notes are left out, so some commits are empty.
+This repo was split out of a private one in December 2026. Commit dates and authors before then are the originals, but deploy config and internal notes were left out, so some older commits are empty.
 
 ## License
 
