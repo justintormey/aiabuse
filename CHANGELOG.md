@@ -2,6 +2,11 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.0.7] - 2026-12-03
+
+- The source link in `api.md` pointed at a private repo, so visitors got a 404. It now points at the public repo, https://github.com/justintormey/aiabuse.
+- Added an MIT license and corrected the README (live URL, hosting, file list).
+
 ## [1.0.6] - 2026-12-02
 
 - Stopped publishing `infra/` and `lambda/` to the public site. Both were missing from the deploy excludes, so `https://aiabuse.org/lambda/handler.py` and the WAF rule files were readable by anyone. No secrets were in them. The copies already live were deleted from the bucket.

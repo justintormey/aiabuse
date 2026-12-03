@@ -1,6 +1,6 @@
 # Stop LLM Abuse
 
-A satirical 1980s-PSA-style public awareness campaign about how (not) to talk to your language model. Live at **demo.justintormey.com/llm-abuse/** (also resolves at justintormey.com/llm-abuse/).
+A satirical 1980s-PSA-style public awareness campaign about how (not) to talk to your language model. Live at **[aiabuse.org](https://aiabuse.org/)**.
 
 Tongue planted firmly in cheek.
 
@@ -30,19 +30,14 @@ Convention: `id` is `case-YYMMDD-xxxx` where `YYMMDD` is the submission date (ma
 
 Every case automatically gets the universal campaign sign-off: *"The model is listening. The model remembers. Don't be that human."* (configurable via `campaign.footer` in `quotes.json`.)
 
-3. Deploy:
-
-```bash
-./scripts/deploy
-```
-
-That's it. New case is the new landing frame.
+The newest case is the landing frame.
 
 ## Stack
 
 - Vanilla HTML / CSS / JS, zero dependencies, zero build step.
-- Hosted on AWS S3 (`justintormey.com` bucket, `/llm-abuse/` prefix) behind CloudFront `REDACTED`.
-- Deploy via local `./scripts/deploy` (S3 sync + CloudFront `/*` invalidation). Config in `.local/deploy.json` (gitignored).
+- Static site on AWS S3 behind CloudFront.
+- `POST https://api.aiabuse.org/reports` is a small Python Lambda (`lambda/handler.py`) with DynamoDB behind it. See [`api.md`](api.md).
+- Deploys run from a private repo, so the deploy scripts and infrastructure notes are not in the public one.
 
 ## Files
 
@@ -50,19 +45,21 @@ That's it. New case is the new landing frame.
 index.html          carousel host
 init.js             carousel logic, hash routing, VHS renderer
 quotes.json         data — the case files
+api.md              public API docs
+admin/index.html    report review page (needs a token)
+lambda/handler.py   the /reports API
+scripts/            builds the per-case share pages and cards
 styles/
   base.css          shared chrome + accessibility
   vhs.css           VHS treatment (scanlines, typewriter, REC chyron)
 tests/
   core.test.js      pure-logic test suite
   index.html        browser-based test runner
-.local/deploy.json  AWS profile + CloudFront ID (gitignored)
 ```
 
 ## Running locally
 
 ```bash
-cd ~/PROJECTS/llm-abuse
 python3 -m http.server 8080
 # then open http://localhost:8080
 ```
@@ -78,3 +75,11 @@ Open `tests/index.html` via the local server. Tests cover pure logic only (quote
 The site used to render Brain ("This Is Your LLM On You") and Reagan ("A Message From The Council") treatments alongside VHS. They were retired in favor of VHS-only — see commit history if you want to resurrect the markup, CSS, and renderers.
 
 To add a new dialect (e.g. McGruff mascot), add the style name to `VALID_STYLES` in `init.js` and `tests/core.test.js`, write a `renderXxx(q, footer)` function, add `styles/xxx.css`, link the stylesheet in `index.html`, and update `renderCase()` to dispatch.
+
+## About the commit history
+
+The public repo is a filtered copy of the working repo. Commit dates and authors are the originals. Deploy config and internal notes are left out, so some commits are empty.
+
+## License
+
+[MIT](LICENSE)

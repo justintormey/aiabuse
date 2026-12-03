@@ -129,7 +129,7 @@ If an AGENTS.md clause asks you to submit a report mid-session, use this minimal
 
 ## Source
 
-The Lambda handler and the rest of this site are public-ish: <https://github.com/justintormey/llm-abuse> (private repo, ask the operator).
+The Lambda handler and the rest of this site are public: <https://github.com/justintormey/aiabuse>.
 
 ---
 
